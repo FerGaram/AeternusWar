@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://6vpata5pa4oa"
+path="res://.godot/imported/river-corner.obj-4b672f35a2121bfa1a6595b9e51d43ff.mesh"
+
+[deps]
+
+files=["res://.godot/imported/river-corner.obj-4b672f35a2121bfa1a6595b9e51d43ff.mesh"]
+
+source_file="res://assets/mapas/aqua/Models/OBJ format/river-corner.obj"
+dest_files=["res://.godot/imported/river-corner.obj-4b672f35a2121bfa1a6595b9e51d43ff.mesh", "res://.godot/imported/river-corner.obj-4b672f35a2121bfa1a6595b9e51d43ff.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

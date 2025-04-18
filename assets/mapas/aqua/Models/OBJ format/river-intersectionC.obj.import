@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dtvdqog5x280r"
+path="res://.godot/imported/river-intersectionC.obj-12bd3ea312b067d4dc05990de6e95a60.mesh"
+
+[deps]
+
+files=["res://.godot/imported/river-intersectionC.obj-12bd3ea312b067d4dc05990de6e95a60.mesh"]
+
+source_file="res://assets/mapas/aqua/Models/OBJ format/river-intersectionC.obj"
+dest_files=["res://.godot/imported/river-intersectionC.obj-12bd3ea312b067d4dc05990de6e95a60.mesh", "res://.godot/imported/river-intersectionC.obj-12bd3ea312b067d4dc05990de6e95a60.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

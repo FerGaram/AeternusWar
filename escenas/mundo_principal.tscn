@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf1wb1p7sxwsg"]
+[gd_scene load_steps=6 format=3 uid="uid://cf1wb1p7sxwsg"]
 
 [ext_resource type="PackedScene" uid="uid://cajwukoj3ldk7" path="res://escenas/character_body_3d.tscn" id="1_ps4nd"]
+[ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://world_1.tscn" id="2_mvxp1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ps4nd"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -15,10 +16,6 @@ sky = SubResource("Sky_mvxp1")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4mh2i"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ps4nd"]
-
 [node name="mundo_principal" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -28,14 +25,7 @@ environment = SubResource("Environment_vk8im")
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 shadow_enabled = true
 
-[node name="piso" type="StaticBody3D" parent="."]
-transform = Transform3D(40, 0, 0, 0, 1, 0, 0, 0, 40, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="piso"]
-shape = SubResource("BoxShape3D_4mh2i")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="piso"]
-mesh = SubResource("BoxMesh_ps4nd")
-
 [node name="CharacterBody3D" parent="." instance=ExtResource("1_ps4nd")]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 13, 0)
+transform = Transform3D(-7.59205e-05, 0, 0.00999971, 0, 0.01, 0, -0.00999971, 0, -7.59205e-05, -8.75033, 5.39741, 3.06028)
+
+[node name="world1" parent="." instance=ExtResource("2_mvxp1")]

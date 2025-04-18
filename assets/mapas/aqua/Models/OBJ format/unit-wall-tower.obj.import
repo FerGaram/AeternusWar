@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b14mdpiey6d2p"
+path="res://.godot/imported/unit-wall-tower.obj-03b3c193de018b162f71e3b4cf34a998.mesh"
+
+[deps]
+
+files=["res://.godot/imported/unit-wall-tower.obj-03b3c193de018b162f71e3b4cf34a998.mesh"]
+
+source_file="res://assets/mapas/aqua/Models/OBJ format/unit-wall-tower.obj"
+dest_files=["res://.godot/imported/unit-wall-tower.obj-03b3c193de018b162f71e3b4cf34a998.mesh", "res://.godot/imported/unit-wall-tower.obj-03b3c193de018b162f71e3b4cf34a998.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
