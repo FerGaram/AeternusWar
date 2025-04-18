@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlds5yg2udl28"]
+
+[ext_resource type="Script" uid="uid://7vv7u2kail1y" path="res://scripts/jugador.gd" id="1_tml57"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jpodt"]
+
+[node name="jugador" type="CharacterBody3D"]
+script = ExtResource("1_tml57")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_jpodt")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.611841, -0.240494)
