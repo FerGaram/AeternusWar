@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dis712s41d8xf"
-path="res://.godot/imported/cac-1744931792797.gltf-f5c0c0353ab73d1ab5465d304f2644e8.scn"
+uid="uid://chjoxcib5ic2x"
+path="res://.godot/imported/AllBasicAnimations-1745095376497.gltf-fe9274399f42f774ff6dc8336f30c67f.scn"
 
 [deps]
 
-source_file="res://assets/cac-1744931792797.gltf"
-dest_files=["res://.godot/imported/cac-1744931792797.gltf-f5c0c0353ab73d1ab5465d304f2644e8.scn"]
+source_file="res://assets/models/AllBasicAnimations-1745095376497.gltf"
+dest_files=["res://.godot/imported/AllBasicAnimations-1745095376497.gltf-fe9274399f42f774ff6dc8336f30c67f.scn"]
 
 [params]
 

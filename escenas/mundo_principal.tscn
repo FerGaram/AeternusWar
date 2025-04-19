@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cf1wb1p7sxwsg"]
 
-[ext_resource type="PackedScene" uid="uid://cajwukoj3ldk7" path="res://escenas/character_body_3d.tscn" id="1_ps4nd"]
 [ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://world_1.tscn" id="2_mvxp1"]
+[ext_resource type="PackedScene" uid="uid://dlix5tt4asaxh" path="res://escenas/JugadorFinal.tscn" id="3_vk8im"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ps4nd"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -25,7 +25,7 @@ environment = SubResource("Environment_vk8im")
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 shadow_enabled = true
 
-[node name="CharacterBody3D" parent="." instance=ExtResource("1_ps4nd")]
-transform = Transform3D(-7.59205e-05, 0, 0.00999971, 0, 0.01, 0, -0.00999971, 0, -7.59205e-05, -8.75033, 5.39741, 3.06028)
-
 [node name="world1" parent="." instance=ExtResource("2_mvxp1")]
+
+[node name="CharacterBody3D2" parent="." instance=ExtResource("3_vk8im")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -8, 5, 3)

@@ -1,7 +1,12 @@
 extends CharacterBody3D
 
-var velocidad: int = 1600
+var velocidad: int = 900
 var direccion: Vector3
+
+# Física
+const GRAVEDAD: float = 980.0
+const FUERZA_SALTO: float = 100.0
+
 
 # Cámara
 var sensibilidad: float = 0.001
@@ -16,6 +21,8 @@ func _ready():
 func _physics_process(delta):
 	caminar(delta)
 	move_and_slide()
+	aplicar_gravedad(delta)
+	saltar()
 
 func _input(event):
 	mover_camara(event)
@@ -36,6 +43,16 @@ func caminar(delta):
 	
 	# Actualiza el BlendSpace2D con el vector de movimiento (input_dir)
 	animation_tree.set("parameters/Strafe/blend_position", input_dir)
+	
+func aplicar_gravedad(delta):
+	if not is_on_floor():
+		velocity.y -= GRAVEDAD * delta
+	else:
+		velocity.y = 0  # Resetea al tocar el suelo (puedes comentar esto si quieres caídas más realistas)
+
+func saltar():
+	if Input.is_action_just_pressed("saltar") and is_on_floor():
+		velocity.y = FUERZA_SALTO
 
 func mover_camara(event):
 	if event is InputEventMouseMotion:
