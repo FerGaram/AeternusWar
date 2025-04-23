@@ -4,12 +4,12 @@ var velocidad: int = 900
 var direccion: Vector3
 
 # Física
-const GRAVEDAD: float = 980.0
-const FUERZA_SALTO: float = 100.0
+const GRAVEDAD: float = 98.00
+const FUERZA_SALTO: float = 35.0
 
 
 # Cámara
-var sensibilidad: float = 0.001
+@export var sensibilidad: float = 0.001
 @onready var camara: Camera3D = $Camera3D
 
 # Animación (BlendSpace2D)

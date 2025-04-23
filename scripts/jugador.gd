@@ -5,7 +5,7 @@ var direccion:Vector3
 
 ## Camara
 
-var sensibilidad:float = 0.001
+@export var sensibilidad:float = 0.001
 @onready var camara:Camera3D = $Camera3D
 
 #----------------------------------
