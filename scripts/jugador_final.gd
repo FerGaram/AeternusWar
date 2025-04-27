@@ -7,6 +7,9 @@ var direccion: Vector3
 const GRAVEDAD: float = 98.00
 const FUERZA_SALTO: float = 35.0
 
+# Vida
+var vida_maxima: int = 100
+var vida_actual: int = 100
 
 # Cámara
 @export var sensibilidad: float = 0.001
@@ -15,8 +18,12 @@ const FUERZA_SALTO: float = 35.0
 # Animación (BlendSpace2D)
 @onready var animation_tree: AnimationTree = $AnimationTree  # Ajusta la ruta según tu escena
 
+# HealthBar
+@onready var health_bar: ProgressBar = $HealthBar
+
 func _ready():
 	animation_tree.active = true  # Activa el AnimationTree
+	actualizar_barra_vida()
 
 func _physics_process(delta):
 	caminar(delta)
@@ -26,6 +33,9 @@ func _physics_process(delta):
 
 func _input(event):
 	mover_camara(event)
+	# Detectar click derecho para quitar vida
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		recibir_dano(10)
 
 func _process(delta):
 	ocultar_raton()
@@ -70,3 +80,25 @@ func ocultar_raton():
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			
+			
+# Nueva función para recibir daño
+func recibir_dano(cantidad: int):
+	vida_actual -= cantidad
+	vida_actual = max(vida_actual, 0)  # Asegura que no sea menor que 0
+	actualizar_barra_vida()
+	
+	# Opcional: Añadir efectos cuando la vida llega a 0
+	if vida_actual <= 0:
+		morir()
+
+# Actualiza la barra de vida
+func actualizar_barra_vida():
+	if health_bar:
+		health_bar.value = vida_actual
+		health_bar.max_value = vida_maxima
+
+# Función opcional para cuando mueres
+func morir():
+	print("¡Has muerto!")
+	# Aquí puedes añadir lógica para reiniciar el nivel o mostrar un menú de game over

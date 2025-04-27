@@ -28,4 +28,4 @@ shadow_enabled = true
 [node name="world1" parent="." instance=ExtResource("2_mvxp1")]
 
 [node name="CharacterBody3D2" parent="." instance=ExtResource("3_vk8im")]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -8, 5, 3)
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -8, 5.68124, 3)
