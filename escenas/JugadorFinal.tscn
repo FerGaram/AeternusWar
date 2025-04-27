@@ -4,9 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="1_n3hyy"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="2_2cp4j"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r7qi5"]
-radius = 33.3425
-height = 185.744
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2cp4j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mujqk"]
 resource_name = "Ch36_Body"
@@ -6297,8 +6295,8 @@ script = ExtResource("1_2cp4j")
 sensibilidad = 0.01
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.28882e-05, -3.83685, -2.71616)
-shape = SubResource("CapsuleShape3D_r7qi5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.716)
+shape = SubResource("CapsuleShape3D_2cp4j")
 
 [node name="Node" type="Node3D" parent="."]
 transform = Transform3D(-1, 8.74228e-08, 0, 8.74228e-08, 1, 8.74228e-08, 7.64274e-15, 8.74228e-08, -1, 2.28882e-05, -88.6638, -2.71616)
