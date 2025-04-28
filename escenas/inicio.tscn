@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://j26bqbat1x02"]
 
-[ext_resource type="Script" path="res://scripts/inicio.gd" id="1_23hle"]
+[ext_resource type="Script" uid="uid://dinorb1lrkplx" path="res://scripts/inicio.gd" id="1_23hle"]
 [ext_resource type="Texture2D" uid="uid://b4x1ccsfmwbvj" path="res://assets/—Pngtree—military war style game cg_2395591.png" id="1_63vwr"]
 [ext_resource type="Texture2D" uid="uid://ti0n1bxsjtqa" path="res://assets/nava1.png" id="2_23hle"]
 

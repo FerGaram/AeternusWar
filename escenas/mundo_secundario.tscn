@@ -137,11 +137,6 @@ mesh = ExtResource("6_oq22g")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D7/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_46lbc")
 
-[node name="CharacterBody3D2" parent="." instance=ExtResource("7_ngq47")]
-transform = Transform3D(-0.00479601, 0, 0.00141363, 0, 0.005, 0, -0.00141363, 0, -0.00479601, -2.30779, 1.30967, -7.27742)
-script = ExtResource("8_1y7me")
-sensibilidad = 0.001
-
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.9616, 127.349)
 mesh = SubResource("SphereMesh_gma3o")
@@ -149,3 +144,7 @@ mesh = SubResource("SphereMesh_gma3o")
 [node name="tierra" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.999993, 0, -0.00383964, 0, 1, 0, 0.00383964, 0, -0.999993, 0, 31.0568, -67.0553)
 mesh = SubResource("SphereMesh_ngq47")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("7_ngq47")]
+transform = Transform3D(-0.00479658, 0, 0.00141171, 0, 0.005, 0, -0.00141171, 0, -0.00479658, -2.30779, 1.30967, -7.27742)
+script = ExtResource("8_1y7me")
