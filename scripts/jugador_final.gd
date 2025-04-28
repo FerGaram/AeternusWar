@@ -18,6 +18,10 @@ var vida_actual: int = 100
 # Animación (BlendSpace2D)
 @onready var animation_tree: AnimationTree = $AnimationTree  # Ajusta la ruta según tu escena
 
+# Manejo de la pistola
+@onready var anim_pistol: AnimationPlayer = $PistolAnimationPlayer # Animaciones de la pistola
+@onready var flash: GPUParticles3D = $Camera3D/Pistol/Flash
+
 # HealthBar
 @onready var health_bar: ProgressBar = $HealthBar
 
@@ -37,8 +41,18 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		recibir_dano(10)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("disparar") and anim_pistol.current_animation != "shoot":
+		play_shoot_effects()
+
 func _process(delta):
 	ocultar_raton()
+
+func play_shoot_effects():
+	anim_pistol.stop()
+	anim_pistol.play("shoot")
+	flash.restart()
+	flash.emitting = true
 
 func caminar(delta):
 	var input_dir = Vector2(
@@ -50,6 +64,14 @@ func caminar(delta):
 	
 	velocity.x = direccion.x * velocidad * delta
 	velocity.z = direccion.z * velocidad * delta
+	
+	# Revisa si hay movimiento para dar animación a la pistola
+	if anim_pistol.current_animation == "shoot":
+		pass
+	elif input_dir != Vector2.ZERO and is_on_floor():
+		anim_pistol.play("move")
+	else:
+		anim_pistol.play("idle")
 	
 	# Actualiza el BlendSpace2D con el vector de movimiento (input_dir)
 	animation_tree.set("parameters/Strafe/blend_position", input_dir)
