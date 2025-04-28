@@ -1,9 +1,10 @@
-[gd_scene load_steps=40 format=4 uid="uid://dlix5tt4asaxh"]
+[gd_scene load_steps=51 format=4 uid="uid://dlix5tt4asaxh"]
 
 [ext_resource type="Script" uid="uid://dktswr8jgkrjr" path="res://scripts/jugador_final.gd" id="1_2cp4j"]
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="1_n3hyy"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="2_2cp4j"]
 [ext_resource type="PackedScene" uid="uid://don2arf2jfp3d" path="res://assets/models/pistol/scene.gltf" id="4_r7qi5"]
+[ext_resource type="Texture2D" uid="uid://dje65xx8rrv7b" path="res://addons/kenney_particle_pack/star_01.png" id="5_yntkb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2cp4j"]
 radius = 25.9959
@@ -6283,7 +6284,6 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8gx3p"]
-graph_offset = Vector2(-111.583, 195.21)
 nodes/Jump/node = SubResource("AnimationNodeStateMachine_15x85")
 nodes/Jump/position = Vector2(240, 300)
 nodes/Strafe/node = SubResource("AnimationNodeBlendSpace2D_altk4")
@@ -6292,6 +6292,144 @@ nodes/Transition/node = SubResource("AnimationNodeTransition_6ofiq")
 nodes/Transition/position = Vector2(580, 220)
 nodes/output/position = Vector2(820, 260)
 node_connections = [&"Transition", 0, &"Strafe", &"Transition", 1, &"Jump", &"output", 0, &"Transition"]
+
+[sub_resource type="Gradient" id="Gradient_vrbn6"]
+offsets = PackedFloat32Array(0, 0.117647, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_altk4"]
+gradient = SubResource("Gradient_vrbn6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r7qi5"]
+angle_min = 45.0
+angle_max = 45.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_altk4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yntkb"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.960784, 0.670588, 1)
+albedo_texture = ExtResource("5_yntkb")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vrbn6"]
+material = SubResource("StandardMaterial3D_yntkb")
+size = Vector2(0.3, 0.3)
+orientation = 2
+
+[sub_resource type="Animation" id="Animation_yntkb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.105, -0.115, -0.15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/Pistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.14159, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_r7qi5"]
+resource_name = "idle"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3, 1.8),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0.105, -0.115, -0.15), Vector3(0.105, -0.125, -0.15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/Pistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0, -3.14159, 0), Vector3(0.15708, -3.14159, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vrbn6"]
+resource_name = "move"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector3(0.105, -0.115, -0.15), Vector3(0.09, -0.1, -0.15), Vector3(0.105, -0.115, -0.15), Vector3(0.12, -0.1, -0.15)]
+}
+
+[sub_resource type="Animation" id="Animation_altk4"]
+resource_name = "shoot"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/Pistol:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector3(0.105, -0.1, -0.15), Vector3(0.105, -0.115, -0.15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/Pistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector3(-0.46253, -3.14159, -7.5287e-08), Vector3(0, -3.14159, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8gx3p"]
+_data = {
+&"RESET": SubResource("Animation_yntkb"),
+&"idle": SubResource("Animation_r7qi5"),
+&"move": SubResource("Animation_vrbn6"),
+&"shoot": SubResource("Animation_altk4")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cp4j"]
 bg_color = Color(0.825623, 0.15045, 0.216198, 1)
@@ -7574,12 +7712,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_7mvvy")
 }
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76445, 76.7425, 0)
-
-[node name="Pistol" parent="Camera3D" instance=ExtResource("4_r7qi5")]
-transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0.105, -0.115, -0.15)
-
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendTree_8gx3p")
 anim_player = NodePath("../AnimationPlayer")
@@ -7587,6 +7719,29 @@ parameters/Strafe/blend_position = Vector2(0, 0)
 parameters/Transition/current_state = "Jumping"
 parameters/Transition/transition_request = ""
 parameters/Transition/current_index = 1
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76445, 76.7425, 0)
+
+[node name="Pistol" parent="Camera3D" instance=ExtResource("4_r7qi5")]
+transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0.105, -0.115, -0.15)
+
+[node name="Flash" type="GPUParticles3D" parent="Camera3D/Pistol"]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, 0.06, 0.15)
+emitting = false
+amount = 1
+lifetime = 0.15
+one_shot = true
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_r7qi5")
+draw_pass_1 = SubResource("PlaneMesh_vrbn6")
+
+[node name="PistolAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8gx3p")
+}
+autoplay = "idle"
+playback_default_blend_time = 0.05
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = 8.0
