@@ -23,9 +23,12 @@ environment = SubResource("Environment_vk8im")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_energy = 0.155
+light_indirect_energy = 0.379
+light_volumetric_fog_energy = 0.0
 shadow_enabled = true
 
 [node name="world1" parent="." instance=ExtResource("2_mvxp1")]
 
 [node name="CharacterBody3D2" parent="." instance=ExtResource("3_vk8im")]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -8, 5.68124, 3)
+transform = Transform3D(-0.000616102, 0, 0.0049619, 0, 0.005, 0, -0.0049619, 0, -0.000616102, -7.34585, 4.88549, 3.17925)

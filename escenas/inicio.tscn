@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://j26bqbat1x02"]
+
+[ext_resource type="Script" path="res://scripts/inicio.gd" id="1_23hle"]
+[ext_resource type="Texture2D" uid="uid://b4x1ccsfmwbvj" path="res://assets/—Pngtree—military war style game cg_2395591.png" id="1_63vwr"]
+[ext_resource type="Texture2D" uid="uid://ti0n1bxsjtqa" path="res://assets/nava1.png" id="2_23hle"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_23hle")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_63vwr")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.5
+offset_top = -228.5
+offset_right = 285.5
+offset_bottom = 228.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_23hle")
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 0
+offset_left = 717.0
+offset_top = 598.0
+offset_right = 1133.0
+offset_bottom = 661.0
+theme_override_font_sizes/font_size = 21
+text = "Presione cualquier tecla para continuar...
+"
+
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]

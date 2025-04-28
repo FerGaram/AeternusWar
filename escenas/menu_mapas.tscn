@@ -1,0 +1,182 @@
+[gd_scene load_steps=13 format=3 uid="uid://csfrlf1hyf2vj"]
+
+[ext_resource type="Script" uid="uid://b0rkxitahjpys" path="res://scripts/menu_mapas.gd" id="1_2oywt"]
+[ext_resource type="Texture2D" uid="uid://b4x1ccsfmwbvj" path="res://assets/—Pngtree—military war style game cg_2395591.png" id="1_3aiqw"]
+[ext_resource type="Texture2D" uid="uid://ti0n1bxsjtqa" path="res://assets/nava1.png" id="2_2oywt"]
+[ext_resource type="Texture2D" uid="uid://djebwbhkeknhj" path="res://assets/mapa1.png" id="4_vo61k"]
+[ext_resource type="Texture2D" uid="uid://b3exca42gyhy4" path="res://assets/mapa2.png" id="5_kgp2r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7cbm8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpj6u"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kgp2r"]
+bg_color = Color(0, 0, 0, 0.431373)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vo61k"]
+bg_color = Color(0.746585, 2.00946e-06, 8.66354e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rverh"]
+bg_color = Color(0.745098, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mqh0g"]
+bg_color = Color(0, 0, 0, 0.42)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3t7v1"]
+bg_color = Color(0.352941, 0, 0, 0.541176)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2oywt")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3aiqw")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -224.0
+offset_right = 236.0
+grow_vertical = 0
+texture = ExtResource("2_2oywt")
+expand_mode = 1
+
+[node name="Button-Return" type="Button" parent="."]
+layout_mode = 2
+offset_left = 929.0
+offset_top = 574.0
+offset_right = 1138.0
+offset_bottom = 629.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxFlat_7cbm8")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bpj6u")
+text = "Regresar"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -389.0
+offset_top = -156.0
+offset_right = 389.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgp2r")
+
+[node name="Button-Mapa1" type="Button" parent="."]
+layout_mode = 2
+offset_left = 212.0
+offset_top = 202.0
+offset_right = 1094.0
+offset_bottom = 730.0
+scale = Vector2(0.335361, 0.410461)
+theme_override_styles/hover = SubResource("StyleBoxFlat_vo61k")
+icon = ExtResource("4_vo61k")
+
+[node name="Splash" type="Label" parent="Button-Mapa1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -506.5
+offset_top = 543.0
+offset_right = 496.5
+offset_bottom = 680.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Splash"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button-Mapa2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 64.5
+offset_top = -121.5
+offset_right = 1021.5
+offset_bottom = 421.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.305058, 0.393219)
+theme_override_styles/hover = SubResource("StyleBoxFlat_rverh")
+icon = ExtResource("5_kgp2r")
+
+[node name="Space" type="Label" parent="Button-Mapa2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -506.5
+offset_top = 543.0
+offset_right = 496.5
+offset_bottom = 680.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mapas" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -153.0
+offset_top = 63.0
+offset_right = 153.0
+offset_bottom = 125.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_mqh0g")
+text = "Mapas disponibles"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Advertencia" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 209.0
+offset_top = 400.0
+offset_right = 409.0
+offset_bottom = 463.0
+grow_horizontal = 2
+rotation = -0.689907
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_3t7v1")
+text = "Mapa inconcluso"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button-Return" to="." method="_on_button_return_pressed"]
+[connection signal="pressed" from="Button-Mapa1" to="." method="_on_button_mapa_1_pressed"]
+[connection signal="pressed" from="Button-Mapa2" to="." method="_on_button_mapa_2_pressed"]
