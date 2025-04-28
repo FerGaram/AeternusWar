@@ -1,8 +1,9 @@
-[gd_scene load_steps=39 format=4 uid="uid://dlix5tt4asaxh"]
+[gd_scene load_steps=40 format=4 uid="uid://dlix5tt4asaxh"]
 
 [ext_resource type="Script" uid="uid://dktswr8jgkrjr" path="res://scripts/jugador_final.gd" id="1_2cp4j"]
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="1_n3hyy"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="2_2cp4j"]
+[ext_resource type="PackedScene" uid="uid://don2arf2jfp3d" path="res://assets/models/pistol/scene.gltf" id="4_r7qi5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2cp4j"]
 radius = 25.9959
@@ -6321,6 +6322,7 @@ shape = SubResource("CapsuleShape3D_2cp4j")
 
 [node name="Node" type="Node3D" parent="."]
 transform = Transform3D(-1, 8.74228e-08, 0, 8.74228e-08, 1, 8.74228e-08, 7.64274e-15, 8.74228e-08, -1, 2.28882e-05, -88.6638, -2.71616)
+visible = false
 
 [node name="Skeleton3D" type="Skeleton3D" parent="Node"]
 bones/0/name = "mixamorig1Hips"
@@ -7574,6 +7576,9 @@ libraries = {
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76445, 76.7425, 0)
+
+[node name="Pistol" parent="Camera3D" instance=ExtResource("4_r7qi5")]
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0.105, -0.115, -0.15)
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendTree_8gx3p")
