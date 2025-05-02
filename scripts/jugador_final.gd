@@ -11,6 +11,8 @@ const FUERZA_SALTO: float = 35.0
 var vida_maxima: int = 100
 var vida_actual: int = 100
 
+signal personaje_muerto
+
 # Cámara
 @export var sensibilidad: float = 0.001
 @onready var camara: Camera3D = $Camera3D
@@ -113,7 +115,8 @@ func actualizar_barra_vida():
 		health_bar.value = vida_actual
 		health_bar.max_value = vida_maxima
 
-# Función opcional para cuando mueres
+# Función para cuando mueres
 func morir():
+	emit_signal("personaje_muerto")
 	print("¡Has muerto!")
 	# Aquí puedes añadir lógica para reiniciar el nivel o mostrar un menú de game over

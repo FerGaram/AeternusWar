@@ -2,6 +2,7 @@ extends GutTest
 
 var character: CharacterBody3D
 var floor_body: StaticBody3D
+var health_bar: ProgressBar
 
 func before_each() -> void:
 	# 1) Configuración del suelo a escala adecuada
@@ -28,6 +29,15 @@ func before_each() -> void:
 	
 	add_child_autofree(character)
 	
+	# Obtener HealthBar
+	health_bar = character.get_node("HealthBar")
+	assert_not_null(health_bar, "HealthBar debe existir en el personaje")
+	
+	# Inicializar valores de salud (si no se inicializan automáticamente)
+	character.vida_actual = 100
+	character.vida_maxima = 100
+	character.actualizar_barra_vida()
+	
 	# 3) Esperar suficiente tiempo para física
 	for i in range(10):
 		await get_tree().physics_frame
@@ -39,9 +49,9 @@ func test_personaje_inicialmente_en_el_suelo() -> void:
 	var scaled_height = (shape.height + 2*shape.radius) * character.scale.y
 	
 	print("=== Dimensiones Reales ===")
-	print("Altura escalada: {scaled_height} unidades")
-	print("Posición Y: {character.global_position.y}")
-	print("Parte inferior: {character.global_position.y - scaled_height/2}")
+	print("Altura escalada: ", scaled_height, "unidades")
+	print("Posición Y: ", character.global_position.y)
+	print("Parte inferior: " ,character.global_position.y - scaled_height/2)
 	
 	# Verificaciones
 	assert_almost_eq(character.velocity.y, 0.0, 0.1,
@@ -83,3 +93,52 @@ func test_personaje_avanza() -> void:
 	Input.parse_input_event(input_event)
 	
 	assert_gt(distance, 5.0, "Debería haberse movido al menos 5 unidades")
+	
+	
+# Tests para el sistema de salud
+func test_recibir_dano_actualiza_healthbar() -> void:
+	var vida_inicial: float = float(health_bar.value)  # Convertir a float explícitamente
+	var dano: int = 25
+	
+	character.recibir_dano(dano)
+	
+	# Todas las comparaciones ahora son float vs float
+	assert_eq(float(health_bar.value), vida_inicial - float(dano), 
+		"HealthBar debe disminuir exactamente en 25 unidades")
+	assert_eq(float(character.vida_actual), vida_inicial - float(dano),
+		"vida_actual debe disminuir exactamente en 25 unidades")
+
+
+func test_salud_no_negativa() -> void:
+	# Convertir todo a float para consistencia
+	var dano_excesivo: int = int(character.vida_actual) + 100
+	character.recibir_dano(dano_excesivo)
+	
+	assert_eq(float(health_bar.value), 0.0, 
+		"Salud debe ser exactamente 0 (no negativa)")
+	assert_eq(float(character.vida_actual), 0.0,
+		"vida_actual debe ser exactamente 0 (no negativa)")
+
+func test_morir_cuando_salud_cero() -> void:
+	# Configuración inicial
+	watch_signals(character)  # Prepara el observador de señales
+	
+	# 1. Forzar estado de muerte
+	character.vida_actual = 1  # Dejamos 1 de vida para el test
+	character.recibir_dano(1)  # Aplicamos exactamente 1 de daño
+	
+	# 2. Esperar un frame para procesamiento
+	await get_tree().process_frame
+	
+	# 3. Verificaciones
+	print("=== Estado Actual ===")
+	print("Vida actual: ", character.vida_actual)
+	#print("Señales emitidas: ", gut.get_signal_emit_count(character, "personaje_muerto"))
+	
+	# Verificar que se llamó a morir()
+	assert_signal_emitted(character, "personaje_muerto",
+		"Debe emitir señal 'personaje_muerto' cuando vida llega a 0")
+	
+	# Verificar estado final
+	assert_eq(character.vida_actual, 0,
+		"La vida debe ser exactamente 0 después del daño mortal")
