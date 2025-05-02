@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dvewpcl6vbtso"]
+[gd_scene load_steps=15 format=3 uid="uid://dvewpcl6vbtso"]
 
 [ext_resource type="PackedScene" uid="uid://don2arf2jfp3d" path="res://assets/models/pistol/scene.gltf" id="1_d0h7g"]
 [ext_resource type="Script" uid="uid://vundkn3rgs1o" path="res://scripts/pistol.gd" id="1_o45wa"]
@@ -30,7 +30,7 @@ particles_anim_loop = false
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_muogo"]
 material = SubResource("StandardMaterial3D_pwtpm")
-size = Vector2(0.5, 0.5)
+size = Vector2(0.3, 0.3)
 orientation = 2
 
 [sub_resource type="Animation" id="Animation_o45wa"]
@@ -105,6 +105,33 @@ tracks/0/keys = {
 "values": [Vector3(0, 0, 0), Vector3(-0.015, 0.015, 0), Vector3(0, 0, 0), Vector3(0.015, 0.015, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_7nqhc"]
+resource_name = "reload"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sketchfab_Scene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1, 2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.1, 0), Vector3(0, -0.1, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sketchfab_Scene:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8, 1),
+"transitions": PackedFloat32Array(0.5, 1, 1, 2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.0472, 0, 0), Vector3(1.0472, 0, 0), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_muogo"]
 resource_name = "shoot"
 length = 0.4
@@ -138,6 +165,7 @@ _data = {
 &"RESET": SubResource("Animation_o45wa"),
 &"idle": SubResource("Animation_d0h7g"),
 &"move": SubResource("Animation_pwtpm"),
+&"reload": SubResource("Animation_7nqhc"),
 &"shoot": SubResource("Animation_muogo")
 }
 
@@ -161,3 +189,5 @@ libraries = {
 &"": SubResource("AnimationLibrary_pwtpm")
 }
 autoplay = "idle"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
