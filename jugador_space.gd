@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var velocidad: int = 900
+var velocidad: int = 400
 var direccion: Vector3
 
 # Física
