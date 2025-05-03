@@ -1,11 +1,11 @@
 extends CharacterBody3D
 
-var velocidad: int = 900
+var velocidad: int = 250
 var direccion: Vector3
 
 # Física
 const GRAVEDAD: float = 1.8
-const FUERZA_SALTO: float = 8.0
+const FUERZA_SALTO: float = 6.0
 
 # Vida
 var vida_maxima: int = 100
