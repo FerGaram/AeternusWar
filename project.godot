@@ -19,6 +19,10 @@ config/icon="uid://ti0n1bxsjtqa"
 config/windows_native_icon="res://icon1.ico"
 <<<<<<<Updatedupstreamrun/main_scene="uid://cf1wb1p7sxwsg"
 
+[autoload]
+
+GameState="*res://scripts/GameState.gd"
+
 [dotnet]
 
 project/assembly_name="Aeternus War"
