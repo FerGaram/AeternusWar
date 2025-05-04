@@ -26,11 +26,35 @@ signal personaje_muerto
 # HealthBar
 @onready var health_bar: ProgressBar = $HealthBar
 
+# Añade esta variable a la sección de variables
+@export var limite_y_muerte: float = -10.0  # Ajusta este valor según tu nivel
+
+
+# --- NUEVAS VARIABLES PARA RESPAWN ---
+var posicion_respawn: Vector3 = Vector3.ZERO  # Puedes cambiarla en el inspector o con código
+
 func _ready():
-	animation_tree.active = true  # Activa el AnimationTree
+	# Añadir el nodo al grupo "jugador" para facilitar la detección
+	add_to_group("jugador")
+	animation_tree.active = true
 	actualizar_barra_vida()
+	posicion_respawn = global_position  # Guarda la posición inicial al cargar
+
+func respawn():
+	global_position = posicion_respawn  # Teletransporta al jugador
+	velocity = Vector3.ZERO  # Resetea la velocidad para evitar bugs
+	
+	# Resetear vida u otros estados
+	vida_actual = vida_maxima
+	actualizar_barra_vida()
+	print("¡Respawn en posición inicial!")
 
 func _physics_process(delta):
+		# Si el jugador cae por debajo del límite Y, muere
+	if global_position.y < limite_y_muerte:
+		morir()
+		return
+	
 	caminar(delta)
 	move_and_slide()
 	aplicar_gravedad(delta)
@@ -115,8 +139,11 @@ func actualizar_barra_vida():
 		health_bar.value = vida_actual
 		health_bar.max_value = vida_maxima
 
-# Función para cuando mueres
+# Modificación a la función morir
 func morir():
 	emit_signal("personaje_muerto")
 	print("¡Has muerto!")
-	# Aquí puedes añadir lógica para reiniciar el nivel o mostrar un menú de game over
+	# Llamamos a respawn después de morir
+	respawn()
+	# También podrías añadir un temporizador si quieres un pequeño retraso
+	# get_tree().create_timer(1.0).timeout.connect(respawn)

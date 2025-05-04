@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://nrdssxi4wyny"]
+[gd_scene load_steps=27 format=3 uid="uid://nrdssxi4wyny"]
 
 [ext_resource type="Texture2D" uid="uid://bxjcjdjks86ph" path="res://assets/space/starts.jpg" id="1_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://y8jdk648bs3k" path="res://assets/mapas/survival/Models/OBJ format/resource-stone-large.obj" id="1_wjfp3"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bc8bln2uo2dwx" path="res://jugador_space.gd" id="8_1y7me"]
 [ext_resource type="Texture2D" uid="uid://ds0wwjclx5m5e" path="res://assets/space/moon.jpg" id="10_pyy42"]
 [ext_resource type="Texture2D" uid="uid://ctstpm00gonok" path="res://assets/space/earth2.jpg" id="11_pyy42"]
+[ext_resource type="Script" uid="uid://dk4l2asehn4es" path="res://scripts/abismo.gd" id="12_oq22g"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_oq22g"]
 panorama = ExtResource("1_jbiot")
@@ -60,6 +61,9 @@ rim_texture = ExtResource("11_pyy42")
 material = SubResource("StandardMaterial3D_oq22g")
 radius = 5.0
 height = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oq22g"]
+size = Vector3(100, 1, 100)
 
 [node name="Node3D" type="Node3D"]
 
@@ -155,3 +159,10 @@ mesh = SubResource("SphereMesh_ngq47")
 [node name="CharacterBody3D" parent="." instance=ExtResource("7_ngq47")]
 transform = Transform3D(-0.00479658, 0, 0.00141171, 0, 0.005, 0, -0.00141171, 0, -0.00479658, -2.30779, 1.30967, -7.27742)
 script = ExtResource("8_1y7me")
+
+[node name="Vacio" type="Area3D" parent="." groups=["jugador"]]
+script = ExtResource("12_oq22g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vacio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+shape = SubResource("BoxShape3D_oq22g")
