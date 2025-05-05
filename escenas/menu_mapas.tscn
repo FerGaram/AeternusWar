@@ -46,18 +46,7 @@ grow_vertical = 2
 texture = ExtResource("1_3aiqw")
 expand_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="TextureRect"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -224.0
-offset_right = 236.0
-grow_vertical = 0
-texture = ExtResource("2_2oywt")
-expand_mode = 1
-
-[node name="Button-Return" type="Button" parent="."]
+[node name="Button-Return" type="Button" parent="TextureRect"]
 layout_mode = 2
 offset_left = 929.0
 offset_top = 574.0
@@ -68,32 +57,31 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_7cbm8")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bpj6u")
 text = "Regresar"
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 8
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 2
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -389.0
-offset_top = -156.0
-offset_right = 389.0
-offset_bottom = 156.0
+offset_left = -409.0
+offset_top = -176.0
+offset_right = 369.0
+offset_bottom = 136.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_kgp2r")
 
-[node name="Button-Mapa1" type="Button" parent="."]
+[node name="Button-Mapa1" type="Button" parent="TextureRect"]
 layout_mode = 2
-offset_left = 212.0
-offset_top = 202.0
-offset_right = 1094.0
-offset_bottom = 730.0
+offset_left = 209.0
+offset_top = 179.0
+offset_right = 1091.0
+offset_bottom = 707.0
 scale = Vector2(0.335361, 0.410461)
 theme_override_styles/hover = SubResource("StyleBoxFlat_vo61k")
 icon = ExtResource("4_vo61k")
 
-[node name="Splash" type="Label" parent="Button-Mapa1"]
+[node name="Splash" type="Label" parent="TextureRect/Button-Mapa1"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -109,24 +97,23 @@ text = "Splash"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button-Mapa2" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 8
+[node name="Button-Mapa2" type="Button" parent="TextureRect"]
+layout_mode = 2
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 64.5
-offset_top = -121.5
-offset_right = 1021.5
-offset_bottom = 421.5
+offset_left = 30.0
+offset_top = -140.0
+offset_right = 987.0
+offset_bottom = 403.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.305058, 0.393219)
 theme_override_styles/hover = SubResource("StyleBoxFlat_rverh")
 icon = ExtResource("5_kgp2r")
 
-[node name="Space" type="Label" parent="Button-Mapa2"]
+[node name="Space" type="Label" parent="TextureRect/Button-Mapa2"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -142,14 +129,13 @@ text = "Space"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Mapas" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
+[node name="Mapas" type="Label" parent="TextureRect"]
+layout_mode = 2
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -153.0
+offset_left = -173.0
 offset_top = 63.0
-offset_right = 153.0
+offset_right = 133.0
 offset_bottom = 125.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -159,14 +145,13 @@ text = "Mapas disponibles"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Advertencia" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
+[node name="Advertencia" type="Label" parent="TextureRect"]
+layout_mode = 2
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 209.0
+offset_left = 189.0
 offset_top = 400.0
-offset_right = 409.0
+offset_right = 389.0
 offset_bottom = 463.0
 grow_horizontal = 2
 rotation = -0.689907
@@ -177,6 +162,17 @@ text = "Mapa inconcluso"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="Button-Return" to="." method="_on_button_return_pressed"]
-[connection signal="pressed" from="Button-Mapa1" to="." method="_on_button_mapa_1_pressed"]
-[connection signal="pressed" from="Button-Mapa2" to="." method="_on_button_mapa_2_pressed"]
+[node name="TextureRect" type="TextureRect" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -224.0
+offset_right = 236.0
+grow_vertical = 0
+texture = ExtResource("2_2oywt")
+expand_mode = 1
+
+[connection signal="pressed" from="TextureRect/Button-Return" to="." method="_on_button_return_pressed"]
+[connection signal="pressed" from="TextureRect/Button-Mapa1" to="." method="_on_button_mapa_1_pressed"]
+[connection signal="pressed" from="TextureRect/Button-Mapa2" to="." method="_on_button_mapa_2_pressed"]

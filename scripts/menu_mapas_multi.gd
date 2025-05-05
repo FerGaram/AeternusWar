@@ -8,10 +8,10 @@ func _on_button_return_pressed() -> void:
 
 # Al presionar el botón del mapa 1
 func _on_button_mapa_1_pressed() -> void:
-	game_state.mapa_seleccionado = "res://escenas/mundo_principal.tscn"  # Guarda la ruta del mapa seleccionado
-	get_tree().change_scene_to_file("res://escenas/menu_multijugador.tscn")  # Cambia a la escena de multijugador
+	game_state.mapa_seleccionado = "res://escenas/mundo_principal.tscn"
+	get_tree().change_scene_to_file("res://escenas/menu_multijugador.tscn")
 
 # Al presionar el botón del mapa 2
 func _on_button_mapa_2_pressed() -> void:
-	game_state.mapa_seleccionado = "res://escenas/mundo_secundario.tscn"  # Guarda la ruta del mapa seleccionado
-	get_tree().change_scene_to_file("res://escenas/menu_multijugador.tscn")  # Cambia a la escena de multijugador
+	game_state.mapa_seleccionado = "res://escenas/mundo_secundario.tscn"
+	get_tree().change_scene_to_file("res://escenas/menu_multijugador.tscn")

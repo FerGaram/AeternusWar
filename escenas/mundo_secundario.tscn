@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://nrdssxi4wyny"]
+[gd_scene load_steps=25 format=3 uid="uid://nrdssxi4wyny"]
 
 [ext_resource type="Texture2D" uid="uid://bxjcjdjks86ph" path="res://assets/space/starts.jpg" id="1_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://y8jdk648bs3k" path="res://assets/mapas/survival/Models/OBJ format/resource-stone-large.obj" id="1_wjfp3"]
@@ -7,8 +7,6 @@
 [ext_resource type="ArrayMesh" uid="uid://dq6mykl2prqad" path="res://assets/mapas/survival/Models/OBJ format/rock-flat.obj" id="4_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://v8xu6k4s8dr8" path="res://assets/mapas/survival/Models/OBJ format/resource-stone.obj" id="5_pyy42"]
 [ext_resource type="ArrayMesh" uid="uid://jo60tr0gfgvv" path="res://assets/mapas/survival/Models/OBJ format/metal-panel.obj" id="6_oq22g"]
-[ext_resource type="PackedScene" uid="uid://dlix5tt4asaxh" path="res://escenas/JugadorFinal.tscn" id="7_ngq47"]
-[ext_resource type="Script" uid="uid://bc8bln2uo2dwx" path="res://jugador_space.gd" id="8_1y7me"]
 [ext_resource type="Texture2D" uid="uid://ds0wwjclx5m5e" path="res://assets/space/moon.jpg" id="10_pyy42"]
 [ext_resource type="Texture2D" uid="uid://ctstpm00gonok" path="res://assets/space/earth2.jpg" id="11_pyy42"]
 [ext_resource type="Script" uid="uid://dk4l2asehn4es" path="res://scripts/abismo.gd" id="12_oq22g"]
@@ -156,13 +154,12 @@ mesh = SubResource("SphereMesh_gma3o")
 transform = Transform3D(-0.999993, 0, -0.00383964, 0, 1, 0, 0.00383964, 0, -0.999993, 0, 31.0568, -67.0553)
 mesh = SubResource("SphereMesh_ngq47")
 
-[node name="CharacterBody3D" parent="." instance=ExtResource("7_ngq47")]
-transform = Transform3D(-0.00479658, 0, 0.00141171, 0, 0.005, 0, -0.00141171, 0, -0.00479658, -2.30779, 1.30967, -7.27742)
-script = ExtResource("8_1y7me")
-
 [node name="Vacio" type="Area3D" parent="." groups=["jugador"]]
 script = ExtResource("12_oq22g")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Vacio"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
 shape = SubResource("BoxShape3D_oq22g")
+
+[node name="SpawnPosition3D" type="Marker3D" parent="."]
+transform = Transform3D(-0.0149921, 0.00300465, -0.999883, 0.0391977, -0.999225, -0.00359032, -0.999119, -0.039247, 0.0148626, -1.7363, 1.1322, -7.3054)
