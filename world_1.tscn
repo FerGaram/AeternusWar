@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://dpcgpv5m5g5of"]
+[gd_scene load_steps=35 format=3 uid="uid://dpcgpv5m5g5of"]
 
 [ext_resource type="ArrayMesh" uid="uid://tm2g81r7rwso" path="res://assets/mapas/aqua/Models/OBJ format/building-archery.obj" id="1_mqyi5"]
 [ext_resource type="ArrayMesh" uid="uid://b6r13cm37kjfh" path="res://assets/mapas/aqua/Models/OBJ format/river-end.obj" id="3_1wjj6"]
@@ -80,6 +80,12 @@ data = PackedVector3Array(0.5, 0, -0.2887, 0, 0, 0.5774, 0.5, 0, 0.2887, 0, 0, 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thj5k"]
 albedo_color = Color(0.988899, 0.645294, 0.39995, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rlr6"]
+size = Vector3(1, 16.2369, 83.2987)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_thj5k"]
+size = Vector3(119.777, 15.7346, 1)
 
 [node name="world1" type="Node3D"]
 
@@ -1379,3 +1385,21 @@ mesh = ExtResource("9_m1yot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="riverSlider120/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_jub6c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.843823, 10.2346, 2.28272)
+shape = SubResource("BoxShape3D_8rlr6")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.266, 10.2346, 2.28272)
+shape = SubResource("BoxShape3D_8rlr6")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.9042, 10.4876, 43.4267)
+shape = SubResource("BoxShape3D_thj5k")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.0475, 10.4876, -38.9994)
+shape = SubResource("BoxShape3D_thj5k")
