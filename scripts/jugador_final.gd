@@ -41,7 +41,7 @@ func _ready():
 	posicion_respawn = global_position  # Guarda la posición inicial al cargar
 
 func respawn():
-	global_position = posicion_respawn  # Teletransporta al jugador
+	global_position = posicion_respawn + Vector3(0, 5, 0)  # Teletransporta al jugador
 	velocity = Vector3.ZERO  # Resetea la velocidad para evitar bugs
 	
 	# Resetear vida u otros estados
@@ -65,8 +65,6 @@ func _input(event):
 	# Detectar click derecho para quitar vida
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		recibir_dano(10)
-
-func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("disparar"):
 		pistol.shoot()
 	if Input.is_action_just_pressed("recargar"):

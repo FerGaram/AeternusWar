@@ -39,8 +39,6 @@ func _input(event):
 	# Detectar click derecho para quitar vida
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		recibir_dano(10)
-
-func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("disparar"):
 		pistol.shoot()
 	if Input.is_action_just_pressed("recargar"):

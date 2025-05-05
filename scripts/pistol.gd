@@ -4,11 +4,20 @@ extends Node3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 # Referencia al flash del disparo
 @onready var muzzle_flash: GPUParticles3D = $Sketchfab_Scene/Muzzle
+# Referencia al RichTextLabel
+@onready var label: RichTextLabel = $Contador_Municion
 
 # Munición máxima del arma
 @export var max_ammo = 12
 # Munición actual del arma
 var ammo = 12
+
+func _ready() -> void:
+	label.add_theme_font_size_override("italics_font_size", 32)
+	label.add_theme_font_size_override("normal_font_size", 32)
+	label.add_theme_font_size_override("bold_font_size", 32)
+	label.add_theme_constant_override("outline_size", 3)
+	label.text = "[b]" + str(ammo) + "[/b] /[i]" + str(max_ammo) + "[/i] "
 
 # Función para reproducir animación 'idle'
 func play_idle():
@@ -33,6 +42,12 @@ func shoot():
 		muzzle_flash.emitting = true
 		# Decrementa la munición actual
 		ammo -= 1
+		if ammo > max_ammo/2:
+			label.text = "[b]" + str(ammo) + "[/b] /[i]" + str(max_ammo) + "[/i] "
+		elif ammo > max_ammo/4:
+			label.text = "[color=yellow][b]" + str(ammo) + "[/b][/color] /[i]" + str(max_ammo) + "[/i] "
+		else:
+			label.text = "[color=red][b]" + str(ammo) + "[/b][/color] /[i]" + str(max_ammo) + "[/i] "
 
 # Función para reproducir
 func reload():
@@ -40,6 +55,7 @@ func reload():
 		# Reproduce la animación, y no hace nada hasta que termine
 		anim_player.stop()
 		anim_player.play("reload")
+		label.text = "[color=blue][b]" + str(ammo) + "[/b][/color] /[i]" + str(max_ammo) + "[/i] "
 
 
 # Cuando haya terminado una animación
@@ -47,6 +63,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	# Si la animación finalizada es 'reload'
 	if anim_name == "reload":
 		ammo = max_ammo
+		label.text = "[b]" + str(ammo) + "[/b] /[i]" + str(max_ammo) + "[/i] "
 	# Si la animación terminada es 'shoot' y no queda munición
 	if anim_name == "shoot" and ammo <= 0:
 		reload()
