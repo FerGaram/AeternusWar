@@ -26,12 +26,8 @@ signal personaje_muerto
 # HealthBar
 @onready var health_bar: ProgressBar = $HealthBar
 
-# Añade esta variable a la sección de variables
-@export var limite_y_muerte: float = -10.0  # Ajusta este valor según tu nivel
-
-
-# --- NUEVAS VARIABLES PARA RESPAWN ---
-var posicion_respawn: Vector3 = Vector3.ZERO  # Puedes cambiarla en el inspector o con código
+# --- VARIABLES PARA RESPAWN ---
+var posicion_respawn: Vector3 = Vector3.ZERO  # Posición de respawn por defecto
 
 func _ready():
 	# Añadir el nodo al grupo "jugador" para facilitar la detección
@@ -39,22 +35,51 @@ func _ready():
 	animation_tree.active = true
 	actualizar_barra_vida()
 	posicion_respawn = global_position  # Guarda la posición inicial al cargar
+	
+	# Intentar encontrar el menú multijugador
+	var menu = buscar_menu_multijugador()
+	if menu:
+		print("Menú multijugador encontrado y conectado al jugador")
 
 func respawn():
-	global_position = posicion_respawn + Vector3(0, 5, 0)  # Teletransporta al jugador
-	velocity = Vector3.ZERO  # Resetea la velocidad para evitar bugs
+	# Intentar obtener un spawn aleatorio del menú multijugador
+	var menu = buscar_menu_multijugador()
 	
-	# Resetear vida u otros estados
+	if menu and menu.has_method("colocar_jugador_en_spawn_aleatorio"):
+		# Si encontramos el menú, usar su sistema de spawns aleatorios
+		menu.colocar_jugador_en_spawn_aleatorio(self)
+		print("¡Respawn en posición aleatoria!")
+	else:
+		# Fallback a la posición original si no encontramos el menú
+		global_position = posicion_respawn + Vector3(0, 5, 0)
+		print("¡Respawn en posición inicial! (No se encontró el menú multijugador)")
+	
+	# Resetear estado del jugador
+	velocity = Vector3.ZERO  # Resetea la velocidad para evitar bugs
 	vida_actual = vida_maxima
 	actualizar_barra_vida()
-	print("¡Respawn en posición inicial!")
 
-func _physics_process(delta):
-		# Si el jugador cae por debajo del límite Y, muere
-	if global_position.y < limite_y_muerte:
-		morir()
-		return
+# Función para encontrar el menú multijugador en la escena
+func buscar_menu_multijugador():
+	# Primero intentamos buscar el menú por la ruta relativa
+	var menu = get_parent()
+	if menu and menu.has_method("colocar_jugador_en_spawn_aleatorio"):
+		return menu
 	
+	# Si no lo encontramos, buscamos en la raíz
+	menu = get_node("/root").find_child("*menu_multijugador*", false, false)
+	if menu and menu.has_method("colocar_jugador_en_spawn_aleatorio"):
+		return menu
+	
+	# Si aún no lo encontramos, buscamos en toda la escena
+	var nodes = get_tree().get_nodes_in_group("menu_multijugador")
+	if nodes.size() > 0:
+		return nodes[0]
+	
+	# Si no encontramos ningún menú, devolvemos null
+	return null
+
+func _physics_process(delta):	
 	caminar(delta)
 	move_and_slide()
 	aplicar_gravedad(delta)
@@ -69,6 +94,10 @@ func _input(event):
 		pistol.shoot()
 	if Input.is_action_just_pressed("recargar"):
 		pistol.reload()
+	
+	# Añadir una tecla para forzar el respawn (para pruebas)
+	if event is InputEventKey and event.keycode == KEY_R and event.pressed:
+		respawn()
 
 func _process(delta):
 	ocultar_raton()
@@ -119,7 +148,6 @@ func ocultar_raton():
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			
 			
 # Nueva función para recibir daño
 func recibir_dano(cantidad: int):

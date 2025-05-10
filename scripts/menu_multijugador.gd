@@ -6,9 +6,17 @@ extends Control
 
 var peer := ENetMultiplayerPeer.new()
 var mapa_instance: Node3D = null
+var spawn_points = []  # Array para almacenar todos los puntos de spawn
+
+# Añadir el nodo al grupo para que el jugador pueda encontrarlo
+func _enter_tree():
+	add_to_group("menu_multijugador")
 
 func _ready() -> void:
 	cargar_mapa(game_state.mapa_seleccionado)
+	randomize()  # Inicializar generador de números aleatorios
+	# Configurar evento de entrada para respawn con la tecla R
+	set_process_input(true)
 
 func _on_button_host_pressed() -> void:
 	peer.create_server(3000, 6)
@@ -36,23 +44,54 @@ func _on_peer_connected(id: int) -> void:
 	add_child(player_instance)
 	player_instance.name = str(id)
 
-	#Escala del personaje
+	# Escala del personaje
 	player_instance.scale = Vector3(0.005, 0.005, 0.005)
-
+	
+	# Colocar al jugador en un spawn aleatorio
 	if mapa_instance:
-		print("Hijos del mapa:")
-		for child in mapa_instance.get_children():
-			print("- ", child.name)
-
-		var spawn_marker = mapa_instance.get_node_or_null("SpawnPosition3D")
-		if spawn_marker:
-			var spawn_position = spawn_marker.global_transform.origin
-			print("Posición del spawn:", spawn_position)
-			player_instance.global_transform.origin = spawn_position + Vector3(0, 2, 0)  
-		else:
-			print("SpawnPosition3D no encontrado")
+		colocar_jugador_en_spawn_aleatorio(player_instance)
 	else:
 		print("mapa_instance no está cargado")
+
+# Función para colocar al jugador en un punto de spawn aleatorio
+func colocar_jugador_en_spawn_aleatorio(player: Node3D) -> void:
+	# Verificar si ya hemos cargado los spawns
+	if spawn_points.is_empty():
+		cargar_puntos_spawn()
+	
+	if not spawn_points.is_empty():
+		# Elegir un spawn aleatorio
+		var spawn_index = randi() % spawn_points.size()
+		var spawn_position = spawn_points[spawn_index].global_transform.origin
+		print("Colocando jugador en Spawn " + str(spawn_index + 1))
+		player.global_transform.origin = spawn_position + Vector3(0, 2, 0)
+	else:
+		# Si no hay spawns, usar una posición por defecto
+		print("Error: No hay puntos de spawn disponibles")
+		player.global_transform.origin = Vector3(0, 5, 0)
+
+# Función para cargar todos los puntos de spawn
+func cargar_puntos_spawn() -> void:
+	spawn_points.clear()
+	
+	# Añadir el punto de spawn original si existe
+	var spawn_original = mapa_instance.get_node_or_null("SpawnPosition3D")
+	if spawn_original:
+		spawn_points.append(spawn_original)
+		print("Cargado SpawnPosition3D original")
+	
+	# Buscar los 3 spawns adicionales
+	for i in range(1, 4):  # Buscamos Spawn1, Spawn2 y Spawn3
+		var spawn_adicional = mapa_instance.get_node_or_null("Spawn" + str(i))
+		if spawn_adicional:
+			spawn_points.append(spawn_adicional)
+			print("Cargado Spawn" + str(i))
+	
+	print("Total de spawns cargados: " + str(spawn_points.size()))
+	
+	# Si no se encontraron spawns, mostrar advertencia
+	if spawn_points.is_empty():
+		print("¡Advertencia! No se encontraron puntos de spawn en el mapa")
 
 func cargar_mapa(mapa: String) -> void:
 	if mapa_instance == null:
@@ -63,3 +102,14 @@ func cargar_mapa(mapa: String) -> void:
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://escenas/menu_mapas.tscn")
+
+# Función para respawnear al jugador local en un punto aleatorio
+func respawn_jugador_local() -> void:
+	var player_id = multiplayer.get_unique_id()
+	var player = get_node_or_null(str(player_id))
+	
+	if player:
+		colocar_jugador_en_spawn_aleatorio(player)
+		print("Jugador respawneado en una ubicación aleatoria")
+	else:
+		print("No se encontró el jugador local")
