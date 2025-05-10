@@ -1,9 +1,10 @@
-[gd_scene load_steps=42 format=4 uid="uid://dlix5tt4asaxh"]
+[gd_scene load_steps=43 format=4 uid="uid://dlix5tt4asaxh"]
 
 [ext_resource type="Script" uid="uid://dktswr8jgkrjr" path="res://scripts/jugador_final.gd" id="1_2cp4j"]
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="1_n3hyy"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="2_2cp4j"]
 [ext_resource type="PackedScene" uid="uid://dvewpcl6vbtso" path="res://escenas/pistol.tscn" id="4_r7qi5"]
+[ext_resource type="Texture2D" uid="uid://bbim5eogydud2" path="res://addons/kenney_particle_pack/circle_05.png" id="5_yntkb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yntkb"]
 radius = 9.96484
@@ -7615,3 +7616,19 @@ offset_bottom = 637.0
 theme_override_styles/background = SubResource("StyleBoxFlat_2cp4j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_r7qi5")
 value = 100.0
+
+[node name="Mira" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.04, 0.04)
+pivot_offset = Vector2(256, 256)
+texture = ExtResource("5_yntkb")

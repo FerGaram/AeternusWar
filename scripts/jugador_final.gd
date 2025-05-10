@@ -26,10 +26,16 @@ signal personaje_muerto
 # HealthBar
 @onready var health_bar: ProgressBar = $HealthBar
 
+# Punto de mira
+@onready var mira: TextureRect = $Mira
+
 # --- VARIABLES PARA RESPAWN ---
 var posicion_respawn: Vector3 = Vector3.ZERO  # Posición de respawn por defecto
 
 func _ready():
+	# Hacer la mira invisible
+	mira.visible = false
+	
 	# Añadir el nodo al grupo "jugador" para facilitar la detección
 	add_to_group("jugador")
 	animation_tree.active = true
@@ -87,16 +93,26 @@ func _physics_process(delta):
 
 func _input(event):
 	mover_camara(event)
-	# Detectar click derecho para quitar vida
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+	# Detectar click medio para quitar vida
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
 		recibir_dano(10)
+	
+	# Detectar acciones relacionadas con el arma
 	if Input.is_action_just_pressed("disparar"):
 		pistol.shoot()
 	if Input.is_action_just_pressed("recargar"):
 		pistol.reload()
+	if Input.is_action_just_pressed("apuntar"):
+		camara.fov = 55
+		pistol.position.x = 0
+		mira.visible = true
+	if Input.is_action_just_released("apuntar"):
+		camara.fov = 75
+		pistol.position.x = 0.15
+		mira.visible = false
 	
 	# Añadir una tecla para forzar el respawn (para pruebas)
-	if event is InputEventKey and event.keycode == KEY_R and event.pressed:
+	if event is InputEventKey and event.keycode == KEY_K and event.pressed:
 		respawn()
 
 func _process(delta):
