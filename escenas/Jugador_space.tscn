@@ -1,9 +1,10 @@
-[gd_scene load_steps=42 format=4 uid="uid://b7l1luebam224"]
+[gd_scene load_steps=44 format=4 uid="uid://b7l1luebam224"]
 
 [ext_resource type="Script" uid="uid://bc8bln2uo2dwx" path="res://scripts/jugador_space.gd" id="1_pnnf6"]
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="2_l72r1"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="3_ttu5d"]
 [ext_resource type="PackedScene" uid="uid://dvewpcl6vbtso" path="res://escenas/pistol.tscn" id="4_qe2j8"]
+[ext_resource type="Texture2D" uid="uid://bbim5eogydud2" path="res://addons/kenney_particle_pack/circle_05.png" id="5_ttu5d"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yntkb"]
 radius = 9.96484
@@ -6291,6 +6292,7 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8gx3p"]
+graph_offset = Vector2(-142.818, -22.348)
 nodes/Jump/node = SubResource("AnimationNodeStateMachine_15x85")
 nodes/Jump/position = Vector2(240, 300)
 nodes/Strafe/node = SubResource("AnimationNodeBlendSpace2D_altk4")
@@ -6320,8 +6322,19 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 shadow_size = 3
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_yntkb"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("AnimationPlayer:current_animation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimationTree:anim_player")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="CharacterBody3D" type="CharacterBody3D" groups=["jugador"]]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, -0.0331268, 0, 0.0169868)
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_pnnf6")
@@ -6340,7 +6353,6 @@ shape = SubResource("CapsuleShape3D_r7qi5")
 
 [node name="Node" type="Node3D" parent="."]
 transform = Transform3D(-1, 8.74228e-08, 0, 8.74228e-08, 1, 8.74228e-08, 7.64274e-15, 8.74228e-08, -1, 2.28882e-05, -88.6638, -2.71616)
-visible = false
 
 [node name="Skeleton3D" type="Skeleton3D" parent="Node"]
 bones/0/name = "mixamorig1Hips"
@@ -7614,3 +7626,22 @@ offset_bottom = 637.0
 theme_override_styles/background = SubResource("StyleBoxFlat_2cp4j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_r7qi5")
 value = 100.0
+
+[node name="Mira" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.04, 0.04)
+pivot_offset = Vector2(256, 256)
+texture = ExtResource("5_ttu5d")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_yntkb")

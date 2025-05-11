@@ -38,10 +38,29 @@ var camara_activa: bool = true
 var escena_actual : String = ""
 var contador : int = 0
 
+# Variables para sincronización en red
+var ultima_posicion := Vector3.ZERO
+var ultima_rotacion := Vector3.ZERO
+
+func _enter_tree():
+	# Establecer autoridad según el ID del nodo (importante para el multijugador)
+	set_multiplayer_authority(str(name).to_int())
+
 func _ready():
-	# Hacer la mira invisible
-	mira.visible = false
-	
+	# Activar o desactivar componentes según la autoridad
+	if is_multiplayer_authority():
+		# Esto es el jugador local
+		mira.visible = false
+		camara.current = true
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	else:
+		# Este es un jugador remoto, desactivar sus componentes locales
+		camara.current = false
+		mira.visible = false
+		# Opcional: hacer la HealthBar invisible para jugadores remotos
+		if health_bar:
+			health_bar.visible = false
+		
 	# Añadir el nodo al grupo "jugador" para facilitar la detección
 	add_to_group("jugador")
 	animation_tree.active = true
@@ -53,13 +72,37 @@ func _ready():
 	if menu:
 		print("Menú multijugador encontrado y conectado al jugador")
 	
-	print("El menu esta:", GameState.menu_personaje_abierto)
-
-	# Si el menú está abierto, cerrarlo antes de cargar el jugador
-	if GameState.menu_personaje_abierto == true:
+	if GameState.menu_personaje_abierto == true and is_multiplayer_authority():
 		cerrar_menu()
 
+# Función para procesar la entrada y movimiento, solo para el jugador local
+func _physics_process(delta):
+	if !is_multiplayer_authority(): 
+		return
+	
+	caminar(delta)
+	move_and_slide()
+	aplicar_gravedad(delta)
+	saltar(delta)
+	
+	# Sincronizar posición y rotación con otros clientes si han cambiado
+	if global_position.distance_to(ultima_posicion) > 0.1 or rotation != ultima_rotacion:
+		rpc("actualizar_posicion", global_position, rotation)
+		ultima_posicion = global_position
+		ultima_rotacion = rotation
+
+# Función RPC para sincronizar posición con otros clientes
+@rpc("unreliable_ordered")
+func actualizar_posicion(pos: Vector3, rot: Vector3) -> void:
+	if not is_multiplayer_authority():  # Solo actualizar si no tenemos autoridad
+		global_position = pos
+		rotation = rot
+
 func respawn():
+	# Solo el jugador con autoridad puede solicitar respawn
+	if !is_multiplayer_authority():
+		return
+		
 	# Intentar obtener un spawn aleatorio del menú multijugador
 	var menu = buscar_menu_multijugador()
 	
@@ -76,6 +119,17 @@ func respawn():
 	velocity = Vector3.ZERO  # Resetea la velocidad para evitar bugs
 	vida_actual = vida_maxima
 	actualizar_barra_vida()
+	
+	# Sincronizar el respawn con otros clientes
+	rpc("sincronizar_respawn", global_position, vida_actual)
+
+# Función para sincronizar el respawn con otros clientes
+@rpc("any_peer", "reliable")
+func sincronizar_respawn(pos: Vector3, nueva_vida: int) -> void:
+	if not is_multiplayer_authority():
+		global_position = pos
+		vida_actual = nueva_vida
+		actualizar_barra_vida()
 
 # Función para encontrar el menú multijugador en la escena
 func buscar_menu_multijugador():
@@ -97,14 +151,13 @@ func buscar_menu_multijugador():
 	# Si no encontramos ningún menú, devolvemos null
 	return null
 
-func _physics_process(delta):	
-	caminar(delta)
-	move_and_slide()
-	aplicar_gravedad(delta)
-	saltar(delta)
-
 func _input(event):
+	# Solo procesar entrada para el jugador con autoridad
+	if !is_multiplayer_authority():
+		return
+		
 	mover_camara(event)
+	
 	# Detectar click medio para quitar vida
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed:
 		recibir_dano(10)
@@ -136,6 +189,9 @@ func _input(event):
 			contador = 0  # Resetea el contador para poder abrir el menú nuevamente
 
 func abrir_menu():
+	if !is_multiplayer_authority():
+		return
+		
 	puede_abrir_menu = false
 	camara_activa = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -143,6 +199,9 @@ func abrir_menu():
 	MenuManager.abrir_menu()
 
 func cerrar_menu():
+	if !is_multiplayer_authority():
+		return
+		
 	camara_activa = true
 	puede_abrir_menu = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -151,6 +210,9 @@ func cerrar_menu():
 	MenuManager.cerrar_menu()
 
 func _process(delta):
+	if !is_multiplayer_authority(): 
+		return
+	
 	ocultar_raton()
 
 func caminar(delta):
@@ -173,10 +235,23 @@ func caminar(delta):
 	# Actualiza el BlendSpace2D con el vector de movimiento (input_dir)
 	animation_tree.set("parameters/Strafe/blend_position", input_dir)
 	
+	# Sincronizar animación a través de la red
+	rpc("sincronizar_animacion", input_dir, is_on_floor())
+	
+# Sincronizar animaciones para jugadores remotos
+@rpc("unreliable_ordered")
+func sincronizar_animacion(input_dir: Vector2, en_suelo: bool) -> void:
+	if not is_multiplayer_authority():
+		animation_tree.set("parameters/Strafe/blend_position", input_dir)
+		
+		if input_dir != Vector2.ZERO and en_suelo:
+			pistol.play_move()
+		else:
+			pistol.play_idle()
+	
 func aplicar_gravedad(delta):
 	if not is_on_floor():
 		velocity.y -= GRAVEDAD * delta
-		#animation_tree.set("parameters/Transition/transition_request", "Jumping")
 	else:
 		velocity.y = 0  # Resetea al tocar el suelo
 		# Si ya cayó y no está saltando, vuelve al estado "Strafe"
@@ -185,6 +260,14 @@ func aplicar_gravedad(delta):
 func saltar(delta):
 	if Input.is_action_just_pressed("saltar") and is_on_floor():
 		velocity.y = FUERZA_SALTO
+		animation_tree.set("parameters/Transition/transition_request", "Jumping")
+		
+		# Sincronizar salto con otros clientes
+		rpc("sincronizar_salto")
+
+@rpc("any_peer", "reliable")
+func sincronizar_salto() -> void:
+	if not is_multiplayer_authority():
 		animation_tree.set("parameters/Transition/transition_request", "Jumping")
 
 func mover_camara(event):
@@ -205,13 +288,30 @@ func ocultar_raton():
 			
 # Nueva función para recibir daño
 func recibir_dano(cantidad: int):
+	if !is_multiplayer_authority():
+		return
+		
 	vida_actual -= cantidad
 	vida_actual = max(vida_actual, 0)  # Asegura que no sea menor que 0
 	actualizar_barra_vida()
 	
+	# Sincronizar daño con otros clientes
+	rpc("sincronizar_dano", vida_actual)
+	
 	# Opcional: Añadir efectos cuando la vida llega a 0
 	if vida_actual <= 0:
 		morir()
+
+@rpc("any_peer", "reliable")
+func sincronizar_dano(nueva_vida: int) -> void:
+	if not is_multiplayer_authority():
+		vida_actual = nueva_vida
+		actualizar_barra_vida()
+		
+		if vida_actual <= 0:
+			# Solo mostrar efectos visuales de muerte para jugadores remotos,
+			# el respawn real lo maneja el jugador con autoridad
+			mostrar_efectos_muerte()
 
 # Actualiza la barra de vida
 func actualizar_barra_vida():
@@ -219,11 +319,26 @@ func actualizar_barra_vida():
 		health_bar.value = vida_actual
 		health_bar.max_value = vida_maxima
 
+# Efectos visuales para la muerte (sin respawn)
+func mostrar_efectos_muerte():
+	# Aquí puedes añadir efectos visuales como animaciones o partículas
+	print("Jugador remoto muerto (efectos visuales)")
+
 # Modificación a la función morir
 func morir():
+	if !is_multiplayer_authority():
+		return
+		
 	emit_signal("personaje_muerto")
 	print("¡Has muerto!")
+	
 	# Llamamos a respawn después de morir
 	respawn()
-	# También podrías añadir un temporizador si quieres un pequeño retraso
-	# get_tree().create_timer(1.0).timeout.connect(respawn)
+	
+	# Notificar a todos los clientes sobre la muerte
+	rpc("sincronizar_muerte")
+
+@rpc("any_peer", "reliable")
+func sincronizar_muerte() -> void:
+	if not is_multiplayer_authority():
+		mostrar_efectos_muerte()

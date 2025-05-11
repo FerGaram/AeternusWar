@@ -18,11 +18,18 @@ func _ready() -> void:
 	# Configurar evento de entrada para respawn con la tecla R
 	set_process_input(true)
 
+# Manejar la entrada para respawn con la tecla R
+func _input(event):
+	if event is InputEvent:
+		if event.is_action_pressed("ui_respawn") or (event is InputEventKey and event.keycode == KEY_R and event.pressed and not event.echo):
+			respawn_jugador_local()
+
 func _on_button_host_pressed() -> void:
 	peer.create_server(3000, 6)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_on_peer_connected)
-	_on_peer_connected(multiplayer.get_unique_id())
+	# El host también debe crear un jugador para sí mismo
+	call_deferred("_crear_jugador_para_id", multiplayer.get_unique_id())
 	hud.hide()
 	faze.hide()
 
@@ -30,28 +37,61 @@ func _on_button_join_pressed() -> void:
 	peer.create_client("127.0.0.1", 3000)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_on_peer_connected)
-	hud.queue_free()
+	# No eliminar el HUD antes de ocultarlo
 	hud.hide()
 	faze.hide()
 
-func _on_peer_connected(id: int) -> void:
+# Función para crear un jugador para un ID específico
+func _crear_jugador_para_id(id: int) -> void:
 	var player_scene
 	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
 		player_scene = load("res://escenas/JugadorFinal.tscn")
 	else:
 		player_scene = load("res://escenas/Jugador_space.tscn") 
+	
 	var player_instance = player_scene.instantiate()
-	add_child(player_instance)
 	player_instance.name = str(id)
-
+	
 	# Escala del personaje
-	player_instance.scale = Vector3(0.005, 0.005, 0.005)
+	player_instance.scale = Vector3(0.01, 0.01, 0.01)
+
+	# Establecer quién tiene la autoridad sobre este jugador
+	player_instance.set_multiplayer_authority(id)
+	
+	get_tree().get_root().add_child(player_instance)
 	
 	# Colocar al jugador en un spawn aleatorio
 	if mapa_instance:
 		colocar_jugador_en_spawn_aleatorio(player_instance)
 	else:
 		print("mapa_instance no está cargado")
+
+# Cuando un nuevo jugador se conecta
+func _on_peer_connected(id: int) -> void:
+	if multiplayer.is_server():
+		# Crear el jugador para el nuevo cliente
+		call_deferred("_crear_jugador_para_id", id)
+		
+		# Notificar al nuevo cliente sobre todos los jugadores existentes (incluido el host)
+		var jugadores_existentes = [multiplayer.get_unique_id()]  # Empezamos con el host
+		jugadores_existentes.append_array(multiplayer.get_peers())
+		
+		for jugador_id in jugadores_existentes:
+			if jugador_id != id:  # No notificar al jugador sobre sí mismo
+				rpc_id(id, "_sync_crear_jugador", jugador_id)
+		
+		# Notificar a todos los clientes existentes sobre el nuevo jugador
+		rpc("_sync_crear_jugador", id)
+
+# Esta función será llamada remotamente para crear jugadores en todos los clientes
+@rpc
+func _sync_crear_jugador(id: int) -> void:
+	# No crear el jugador si ya existe
+	if get_tree().get_root().get_node_or_null(str(id)):
+		return
+	
+	print("Creando jugador remoto con ID: ", id)
+	_crear_jugador_para_id(id)
 
 # Función para colocar al jugador en un punto de spawn aleatorio
 func colocar_jugador_en_spawn_aleatorio(player: Node3D) -> void:
@@ -63,7 +103,7 @@ func colocar_jugador_en_spawn_aleatorio(player: Node3D) -> void:
 		# Elegir un spawn aleatorio
 		var spawn_index = randi() % spawn_points.size()
 		var spawn_position = spawn_points[spawn_index].global_transform.origin
-		print("Colocando jugador en Spawn " + str(spawn_index + 1))
+		print("Colocando jugador en Spawn " + str(spawn_index + 1) )
 		player.global_transform.origin = spawn_position + Vector3(0, 2, 0)
 	else:
 		# Si no hay spawns, usar una posición por defecto
@@ -111,7 +151,7 @@ func _on_button_pressed() -> void:
 # Función para respawnear al jugador local en un punto aleatorio
 func respawn_jugador_local() -> void:
 	var player_id = multiplayer.get_unique_id()
-	var player = get_node_or_null(str(player_id))
+	var player = get_node_or_null("/root/" + str(player_id))
 	
 	if player:
 		colocar_jugador_en_spawn_aleatorio(player)
