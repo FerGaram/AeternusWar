@@ -4,6 +4,7 @@ extends Control
 @onready var game_state: Node = get_node("/root/GameState")
 
 var mapa_instance: Node3D = null
+var menu_personaje_instance: Node = null
 
 func _ready() -> void:
 	if game_state.mapa_seleccionado != "":

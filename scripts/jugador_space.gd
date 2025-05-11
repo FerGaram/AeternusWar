@@ -28,6 +28,12 @@ signal personaje_muerto
 # --- VARIABLES PARA RESPAWN ---
 var posicion_respawn: Vector3 = Vector3.ZERO  # Posición de respawn por defecto
 
+# Control de si el jugador puede abrir el menú
+var puede_abrir_menu: bool = true
+var camara_activa: bool = true
+var escena_actual : String = ""
+var contador : int = 0
+
 @export var limite_y_muerte: float = -20.0
 
 func _ready():
@@ -41,6 +47,12 @@ func _ready():
 	var menu = buscar_menu_multijugador()
 	if menu:
 		print("Menú multijugador encontrado y conectado al jugador")
+		
+	print("El menu esta:", GameState.menu_personaje_abierto)
+
+	# Si el menú está abierto, cerrarlo antes de cargar el jugador
+	if GameState.menu_personaje_abierto == true:
+		cerrar_menu()
 
 func respawn():
 	# Intentar obtener un spawn aleatorio del menú multijugador
@@ -103,6 +115,29 @@ func _input(event):
 	# Añadir una tecla para forzar el respawn (para pruebas)
 	if event is InputEventKey and event.keycode == KEY_R and event.pressed:
 		respawn()
+	
+	if event is InputEventKey and event.keycode == KEY_ENTER and event.pressed:
+		if contador == 0:
+			abrir_menu()
+			contador += 1  # Aumenta el contador para evitar que se repita
+		else:
+			cerrar_menu()
+			contador = 0  # Resetea el contador para poder abrir el menú nuevamente
+
+func abrir_menu():
+	puede_abrir_menu = false
+	camara_activa = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	# Usamos el singleton MenuManager para abrir el menú
+	MenuManager.abrir_menu()
+
+func cerrar_menu():
+	camara_activa = true
+	puede_abrir_menu = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+	# Usamos el singleton MenuManager para cerrar el menú
+	MenuManager.cerrar_menu()
 
 func _process(delta):
 	ocultar_raton()
@@ -142,6 +177,8 @@ func saltar(delta):
 		animation_tree.set("parameters/Transition/transition_request", "Jumping")
 
 func mover_camara(event):
+	if not camara_activa:
+		return
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * sensibilidad)
 		camara.rotate_x(-event.relative.y * sensibilidad)

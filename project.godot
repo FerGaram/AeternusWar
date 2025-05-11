@@ -22,6 +22,7 @@ config/windows_native_icon="res://icon1.ico"
 [autoload]
 
 GameState="*res://scripts/GameState.gd"
+MenuManager="*res://scripts/MenuManager.gd"
 
 [display]
 

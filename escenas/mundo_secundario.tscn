@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://nrdssxi4wyny"]
+[gd_scene load_steps=24 format=3 uid="uid://nrdssxi4wyny"]
 
 [ext_resource type="Texture2D" uid="uid://bxjcjdjks86ph" path="res://assets/space/starts.jpg" id="1_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://y8jdk648bs3k" path="res://assets/mapas/survival/Models/OBJ format/resource-stone-large.obj" id="1_wjfp3"]
@@ -7,6 +7,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dq6mykl2prqad" path="res://assets/mapas/survival/Models/OBJ format/rock-flat.obj" id="4_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://v8xu6k4s8dr8" path="res://assets/mapas/survival/Models/OBJ format/resource-stone.obj" id="5_pyy42"]
 [ext_resource type="ArrayMesh" uid="uid://jo60tr0gfgvv" path="res://assets/mapas/survival/Models/OBJ format/metal-panel.obj" id="6_oq22g"]
+[ext_resource type="PackedScene" path="res://escenas/Target.tscn" id="10_jbiot"]
 [ext_resource type="Texture2D" uid="uid://ds0wwjclx5m5e" path="res://assets/space/moon.jpg" id="10_pyy42"]
 [ext_resource type="Texture2D" uid="uid://ctstpm00gonok" path="res://assets/space/earth2.jpg" id="11_pyy42"]
 
@@ -341,3 +342,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.657925, 1.03615, -6.20695)
 
 [node name="Spawn3" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2826, -5.74796, -6.56233)
+
+[node name="Target_Whole" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(-0.993347, 0.00217264, -0.115142, -0.0390534, 0.934222, 0.354547, 0.108339, 0.356685, -0.927922, -4.98114, 7.07689, 14.0019)
+
+[node name="Target_Whole2" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(-0.993347, 0.00217264, -0.115142, -0.0390534, 0.934222, 0.354547, 0.108339, 0.356685, -0.927922, -15.0012, -2.38077, 19.045)
+
+[node name="Target_Whole3" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(-0.993347, 0.00217264, -0.115142, 0.0172209, 0.991383, -0.12986, 0.113868, -0.130979, -0.984824, 8.10475, 0.384409, 7.53703)
+
+[node name="Target_Whole4" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(0.99949, -0.0135731, 0.0289226, 0.0142288, 0.999644, -0.0225846, -0.0286057, 0.0229847, 0.999327, 22.383, -3.29696, 7.53703)
+
+[node name="Target_Whole5" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(0.864962, -0.023637, -0.50128, 0.356532, 0.731909, 0.580686, 0.353166, -0.680993, 0.641501, -20.989, 3.97668, 7.53703)
+
+[node name="Target_Whole6" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
+transform = Transform3D(-0.993347, 0.00217265, -0.115142, -0.0796204, -0.735325, 0.673022, -0.0832045, 0.677712, 0.730606, -4.98114, 7.07689, 3.71884)

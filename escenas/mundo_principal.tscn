@@ -1,31 +1,28 @@
-[gd_scene load_steps=5 format=3 uid="uid://cf1wb1p7sxwsg"]
+[gd_scene load_steps=7 format=3 uid="uid://cf1wb1p7sxwsg"]
 
-[ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://world_1.tscn" id="2_mvxp1"]
+[ext_resource type="Texture2D" uid="uid://c0ky7byg000ca" path="res://assets/sky.png" id="1_mvxp1"]
+[ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://escenas/world_1.tscn" id="2_mvxp1"]
+[ext_resource type="PackedScene" path="res://escenas/Target.tscn" id="3_vk8im"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ps4nd"]
-sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_abb1m"]
+panorama = ExtResource("1_mvxp1")
 
 [sub_resource type="Sky" id="Sky_mvxp1"]
-sky_material = SubResource("ProceduralSkyMaterial_ps4nd")
+sky_material = SubResource("PanoramaSkyMaterial_abb1m")
 
 [sub_resource type="Environment" id="Environment_vk8im"]
 background_mode = 2
 sky = SubResource("Sky_mvxp1")
+ambient_light_sky_contribution = 0.38
 tonemap_mode = 2
+tonemap_exposure = 0.65
+tonemap_white = 0.68
 glow_enabled = true
 
 [node name="mundo_principal" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_vk8im")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 62.1165, 0)
-light_energy = 0.155
-light_indirect_energy = 0.379
-light_volumetric_fog_energy = 0.0
-shadow_enabled = true
 
 [node name="world1" parent="." instance=ExtResource("2_mvxp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8984, 0, 0)
@@ -41,3 +38,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.772, 4.66533, 3.37191)
 
 [node name="Spawn3" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.3659, 4.66533, 3.37191)
+
+[node name="Target_Whole" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
+transform = Transform3D(0.136891, 0.0186883, -0.99041, 1.15948e-10, 0.999822, 0.0188659, 0.990586, -0.00258258, 0.136867, -43.5651, 8.52143, 9.32636)
+
+[node name="Target_Whole2" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
+transform = Transform3D(0.0872059, -0.245792, 0.965392, 0.0203769, 0.969321, 0.244952, -0.995982, -0.00168953, 0.089539, -67.3985, 13.8774, -11.448)
+
+[node name="Target_Whole3" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
+transform = Transform3D(0.0701331, -0.636463, 0.768112, 0.0556905, 0.771305, 0.634024, -0.995982, -0.00168953, 0.0895389, -67.3985, 24.3318, 28.787)
+
+[node name="Target_Whole4" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
+transform = Transform3D(-0.08046, 0.0188047, -0.996581, 1.15948e-10, 0.999822, 0.0188659, 0.996758, 0.00151795, -0.0804456, -17.3645, 12.0663, 25.485)
+
+[node name="Target_Whole5" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
+transform = Transform3D(0.133436, 0.241427, -0.961201, -0.030561, 0.970416, 0.239499, 0.990586, -0.00258258, 0.136867, -25.7108, 16.5412, -11.6495)

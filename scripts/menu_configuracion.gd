@@ -14,7 +14,8 @@ var quality_presets = ["Bajos", "Medios", "Altos"]
 var idiomas = ["Inglés", "Español"]
 
 func _on_buttonatras_pressed() -> void:
-	get_tree().change_scene_to_file("res://escenas/menu.tscn")
+	var game_state = get_node("/root/GameState")
+	game_state.menu_personaje_abierto = false  # Cierra el menú del personaje antes de salir
 
 func _on_h_slider_value_changed(value: float) -> void:
 	label.text = str(int(value)) + "%"
