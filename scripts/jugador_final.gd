@@ -29,6 +29,13 @@ signal personaje_muerto
 # Punto de mira
 @onready var mira: TextureRect = $Mira
 
+# Variables del chat
+@onready var chat_salida: RichTextLabel = $RichTextLabel
+@onready var chat_entrada: LineEdit = $CanvasLayer/Control/LineEdit
+@onready var chat_text_timer: Timer = $CanvasLayer/Control/LineEdit/Timer
+var chat_abierto := false
+
+
 # --- VARIABLES PARA RESPAWN ---
 var posicion_respawn: Vector3 = Vector3.ZERO  # Posición de respawn por defecto
 
@@ -54,12 +61,13 @@ func _ready():
 		camara.current = true
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		health_bar.visible = true
+		chat_entrada.hide()
 	else:
 		# Este es un jugador remoto
 		camara.current = false
 		mira.visible = false
 		health_bar.visible = false
-
+		chat_entrada.hide()
 		
 	# Añadir el nodo al grupo "jugador" para facilitar la detección
 	add_to_group("jugador")
@@ -99,6 +107,9 @@ func actualizar_posicion(pos: Vector3, rot: Vector3) -> void:
 		rotation = rot
 
 func respawn():
+	if chat_abierto:
+		return
+	
 	# Solo el jugador con autoridad puede solicitar respawn
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
@@ -180,13 +191,39 @@ func _input(event):
 	if event is InputEventKey and event.keycode == KEY_K and event.pressed:
 		respawn()
 	
-	if event is InputEventKey and event.keycode == KEY_ENTER and event.pressed:
+	if event is InputEventKey and event.keycode == KEY_TAB and event.pressed:
 		if contador == 0:
 			abrir_menu()
 			contador += 1  # Aumenta el contador para evitar que se repita
 		else:
 			cerrar_menu()
 			contador = 0  # Resetea el contador para poder abrir el menú nuevamente
+
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_M and !chat_abierto:
+			chat_abierto = true
+			chat_entrada.visible = true
+			chat_entrada.grab_focus()
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			get_viewport().set_input_as_handled()
+			return  # Salimos para evitar que se procese otra entrada
+
+		# Enviar mensaje si está abierto y se presiona Enter
+		if event.keycode == KEY_ENTER and chat_abierto:
+			_on_line_edit_text_submitted(chat_entrada.text)
+			chat_abierto = false
+			chat_entrada.visible = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			return
+			
+	if event is InputEventKey and event.keycode == KEY_ESCAPE and chat_abierto:
+		chat_abierto = false
+		chat_entrada.text = ""
+		chat_entrada.visible = false
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		get_viewport().set_input_as_handled()
+		return
+
 
 func abrir_menu():
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
@@ -216,6 +253,11 @@ func _process(delta):
 	ocultar_raton()
 
 func caminar(delta):
+	if chat_abierto:
+		velocity.x = 0
+		velocity.z = 0
+		return
+	
 	var input_dir = Vector2(
 		Input.get_axis("izquierda", "derecha"),
 		Input.get_axis("adelante", "atras")
@@ -258,6 +300,9 @@ func aplicar_gravedad(delta):
 		animation_tree.set("parameters/Transition/transition_request", "Strafe")
 
 func saltar(delta):
+	if chat_abierto:
+		return
+	
 	if Input.is_action_just_pressed("saltar") and is_on_floor():
 		velocity.y = FUERZA_SALTO
 		animation_tree.set("parameters/Transition/transition_request", "Jumping")
@@ -342,3 +387,19 @@ func morir():
 func sincronizar_muerte() -> void:
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		mostrar_efectos_muerte()
+
+@rpc("authority", "call_local")
+func _set_chat_salida_text(text):
+	chat_salida.add_theme_color_override("font_color", Color.BLACK)
+	chat_salida.add_theme_font_size_override("font_size", 22)
+	chat_salida.append_text(text + "\n")
+
+func _on_line_edit_text_submitted(new_text: String):
+	var remitente = name  # O usa otro identificador único del jugador
+	var mensaje = "%s: %s" % [remitente, new_text]
+	rpc("_set_chat_salida_text", mensaje)
+	chat_entrada.text = ""
+	chat_text_timer.start(3)
+
+func _on_timer_timeout():
+	rpc("_set_chat_salida_text", "")
