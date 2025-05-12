@@ -7620,10 +7620,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76445, 76.7425, 0)
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.15, -0.13, -0.185)
 
 [node name="HealthBar" type="ProgressBar" parent="."]
-offset_left = 8.0
-offset_top = 608.0
-offset_right = 236.0
-offset_bottom = 637.0
+offset_left = 920.0
+offset_top = 4.0
+offset_right = 1148.0
+offset_bottom = 33.0
 theme_override_styles/background = SubResource("StyleBoxFlat_2cp4j")
 theme_override_styles/fill = SubResource("StyleBoxFlat_r7qi5")
 value = 100.0
@@ -7646,3 +7646,49 @@ texture = ExtResource("5_yntkb")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_yntkb")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1.0
+offset_top = 407.0
+offset_right = 454.0
+offset_bottom = 609.0
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -220.0
+offset_right = 454.0
+offset_bottom = -36.0
+grow_vertical = 0
+scroll_active = false
+scroll_following = true
+vertical_alignment = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 455.0
+grow_vertical = 0
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/LineEdit"]
+
+[connection signal="text_submitted" from="CanvasLayer/Control/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="timeout" from="CanvasLayer/Control/LineEdit/Timer" to="." method="_on_timer_timeout"]
