@@ -1,4 +1,4 @@
-extends RigidBody
+extends RigidBody3D
 
 const BASE_BULLET_BOOST = 100
 
