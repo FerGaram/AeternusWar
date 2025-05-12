@@ -31,6 +31,7 @@ func cargar_mapa(mapa_path: String) -> void:
 
 func _on_mapa_cargado() -> void:
 	var player_scene
+	GameState.es_juego_local=true
 	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
 		player_scene = load("res://escenas/JugadorFinal.tscn")
 	else:

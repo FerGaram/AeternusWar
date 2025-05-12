@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dvewpcl6vbtso"]
+[gd_scene load_steps=16 format=3 uid="uid://dvewpcl6vbtso"]
 
 [ext_resource type="PackedScene" uid="uid://don2arf2jfp3d" path="res://assets/models/pistol/scene.gltf" id="1_d0h7g"]
 [ext_resource type="Script" uid="uid://vundkn3rgs1o" path="res://scripts/pistol.gd" id="1_o45wa"]
@@ -169,6 +169,8 @@ _data = {
 &"shoot": SubResource("Animation_muogo")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwtpm"]
+
 [node name="Pistol" type="Node3D"]
 script = ExtResource("1_o45wa")
 
@@ -196,8 +198,8 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -92.0
+offset_left = -134.0
+offset_top = -69.0
 offset_right = -26.0
 offset_bottom = -23.0
 grow_horizontal = 0
@@ -207,6 +209,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_pwtpm")
 bbcode_enabled = true
 horizontal_alignment = 2
 vertical_alignment = 2
