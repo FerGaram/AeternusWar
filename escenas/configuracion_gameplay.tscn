@@ -11,11 +11,9 @@ bg_color = Color(1, 0.141528, 0.799456, 1)
 
 [node name="Control" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
 script = ExtResource("1_j25oy")
 
 [node name="TextureRect" type="TextureRect" parent="."]
@@ -40,23 +38,19 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -203.0
-offset_top = -313.0
+offset_top = -310.0
 offset_right = 203.0
-offset_bottom = 293.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_mfust")
 
 [node name="Titulo" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -166.5
-offset_top = 16.0
-offset_right = 166.5
-offset_bottom = 71.0
-grow_horizontal = 2
+layout_mode = 0
+offset_left = 410.0
+offset_top = 21.0
+offset_right = 743.0
+offset_bottom = 76.0
 theme_override_font_sizes/font_size = 40
 text = "Configuración"
 horizontal_alignment = 1
@@ -88,20 +82,6 @@ offset_right = 246.0
 offset_bottom = 462.0
 theme_override_font_sizes/font_size = 30
 text = "Idioma"
-
-[node name="Button-atras" type="Button" parent="."]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 0
-offset_left = 1000.0
-offset_top = -4.0
-offset_right = 1154.0
-offset_bottom = 123.0
-theme_override_colors/font_color = Color(0.870213, 0, 0.0233319, 1)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_hurux")
-text = "Inicio"
-flat = true
-expand_icon = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 0
@@ -179,4 +159,46 @@ popup/item_0/id = 0
 popup/item_1/text = "Inglés"
 popup/item_1/id = 1
 
+[node name="VBoxContainer5" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062
+offset_left = 425.0
+offset_top = 550.0
+offset_right = 661.68
+offset_bottom = 579.824
+
+[node name="texto-fullscreen" type="Label" parent="VBoxContainer5"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Pantalla completa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer5"]
+layout_mode = 2
+text = "Activado"
+alignment = 1
+
+[node name="Button-atras" type="Button" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 1000.0
+offset_top = -4.0
+offset_right = 1154.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0.870213, 0, 0.0233319, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_hurux")
+text = "Inicio"
+flat = true
+expand_icon = true
+
+[connection signal="value_changed" from="VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer2/HSlider2" to="." method="_on_h_slider_2_value_changed"]
+[connection signal="value_changed" from="VBoxContainer3/HSlider3" to="." method="_on_h_slider_3_value_changed"]
+[connection signal="item_selected" from="VBoxContainer4/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="toggled" from="VBoxContainer5/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="pressed" from="Button-atras" to="." method="_on_buttonatras_pressed"]

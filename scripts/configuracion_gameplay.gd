@@ -6,7 +6,8 @@ extends Control
 @onready var label2 = $"VBoxContainer2/porcentaje-musica"
 @onready var slider3 = $VBoxContainer3/HSlider3  
 @onready var label3 = $VBoxContainer3/calidad
-@onready var option_idioma = $VBoxContainer4/OptionButton  
+@onready var option_idioma = $VBoxContainer4/OptionButton
+@onready var check_full   = $VBoxContainer5/CheckButton                  # ← NUEVO: tu CheckButton  
 
 const CONFIG_PATH = "user://config.cfg"
 var quality_presets = ["Bajos", "Medios", "Altos"]
@@ -30,9 +31,19 @@ func _on_h_slider_3_value_changed(value: float) -> void:
 	_save_config("CalidadGraficos", float(quality_level))
 
 func _ready() -> void:
-	get_window().mode = Window.MODE_FULLSCREEN
+	  # ——————————————————————————————————————————————
+	# 1) CONFIGURACIÓN INICIAL DEL CHECKBUTTON
+	# ——————————————————————————————————————————————
 	var config = ConfigFile.new()
-	var _error = config.load(CONFIG_PATH)  # Variable renombrada con _
+	config.load(CONFIG_PATH)
+	# Cargar valor previo de fullscreen (o false si no existe)
+	var was_full = config.get_value("Ajustes", "Fullscreen", false)
+	check_full.set_pressed(was_full)
+	# Conectar la señal si no está ya conectada
+	if not check_full.is_connected("toggled", Callable(self, "_on_check_button_toggled")):
+		check_full.connect("toggled", Callable(self, "_on_check_button_toggled"))
+	# Aplicar modo según lo cargado
+	_on_check_button_toggled(was_full)
 	
 	option_idioma.clear()
 	for idioma in idiomas:
@@ -73,11 +84,13 @@ func _ready() -> void:
 	_on_h_slider_2_value_changed(slider2.value)
 	_on_h_slider_3_value_changed(slider3.value)
 
-func _save_config(key: String, value: float) -> void:
+func _save_config(key: String, value) -> void:
 	var config = ConfigFile.new()
 	config.load(CONFIG_PATH)
 	config.set_value("Ajustes", key, value)
-	config.save(CONFIG_PATH)
+	var err = config.save(CONFIG_PATH)
+	if err != OK:
+		push_error("Error guardando " + key + ": " + str(err))
 
 # Parámetro renombrado para evitar shadowing
 func _load_slider_value(config: ConfigFile, target_slider: HSlider, key: String, default: float) -> void:
@@ -90,11 +103,15 @@ func _load_slider_value(config: ConfigFile, target_slider: HSlider, key: String,
 func _on_option_button_item_selected(index: int) -> void:
 	_save_config("Idioma", float(index))
 	print("Idioma seleccionado:", idiomas[index])
-	
-func _on_cerrar_menu():
-	# Lógica para manejar el cierre del menú
-	print("El menú se ha cerrado.")
 
 
-func _on_return_game_pressed() -> void:
-	MenuManager.cerrar_menu()
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	var window = get_window()
+
+	if toggled_on:
+		# Pantalla completa
+		window.set_mode(Window.MODE_FULLSCREEN)
+	else:
+		# Volver a ventana normal (no minimizar)
+		window.set_mode(Window.MODE_WINDOWED)
+	_save_config("Fullscreen", toggled_on)
