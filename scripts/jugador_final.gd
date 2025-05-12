@@ -55,19 +55,18 @@ func _enter_tree():
 
 func _ready():
 	# Activar o desactivar componentes según la autoridad
-	if is_multiplayer_authority():
+	if is_multiplayer_authority() or GameState.es_juego_local:
 		# Esto es el jugador local
-		mira.visible = false
+		mira.visible = true
 		camara.current = true
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		health_bar.visible = true
 		chat_entrada.hide()
 	else:
-		# Este es un jugador remoto, desactivar sus componentes locales
+		# Este es un jugador remoto
 		camara.current = false
 		mira.visible = false
-		# Opcional: hacer la HealthBar invisible para jugadores remotos
-		if health_bar:
-			health_bar.visible = false
+		health_bar.visible = false
 		chat_entrada.hide()
 		
 	# Añadir el nodo al grupo "jugador" para facilitar la detección
@@ -81,12 +80,12 @@ func _ready():
 	if menu:
 		print("Menú multijugador encontrado y conectado al jugador")
 	
-	if GameState.menu_personaje_abierto == true and is_multiplayer_authority():
+	if GameState.menu_personaje_abierto == true and (is_multiplayer_authority() or GameState.es_juego_local):
 		cerrar_menu()
 
 # Función para procesar la entrada y movimiento, solo para el jugador local
 func _physics_process(delta):
-	if !is_multiplayer_authority(): 
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 	
 	caminar(delta)
@@ -103,7 +102,7 @@ func _physics_process(delta):
 # Función RPC para sincronizar posición con otros clientes
 @rpc("unreliable_ordered")
 func actualizar_posicion(pos: Vector3, rot: Vector3) -> void:
-	if not is_multiplayer_authority():  # Solo actualizar si no tenemos autoridad
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		global_position = pos
 		rotation = rot
 
@@ -112,7 +111,7 @@ func respawn():
 		return
 	
 	# Solo el jugador con autoridad puede solicitar respawn
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	# Intentar obtener un spawn aleatorio del menú multijugador
@@ -138,7 +137,7 @@ func respawn():
 # Función para sincronizar el respawn con otros clientes
 @rpc("any_peer", "reliable")
 func sincronizar_respawn(pos: Vector3, nueva_vida: int) -> void:
-	if not is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		global_position = pos
 		vida_actual = nueva_vida
 		actualizar_barra_vida()
@@ -165,7 +164,7 @@ func buscar_menu_multijugador():
 
 func _input(event):
 	# Solo procesar entrada para el jugador con autoridad
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	mover_camara(event)
@@ -227,7 +226,7 @@ func _input(event):
 
 
 func abrir_menu():
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	puede_abrir_menu = false
@@ -237,7 +236,7 @@ func abrir_menu():
 	MenuManager.abrir_menu()
 
 func cerrar_menu():
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	camara_activa = true
@@ -248,7 +247,7 @@ func cerrar_menu():
 	MenuManager.cerrar_menu()
 
 func _process(delta):
-	if !is_multiplayer_authority(): 
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 	
 	ocultar_raton()
@@ -284,7 +283,7 @@ func caminar(delta):
 # Sincronizar animaciones para jugadores remotos
 @rpc("unreliable_ordered")
 func sincronizar_animacion(input_dir: Vector2, en_suelo: bool) -> void:
-	if not is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		animation_tree.set("parameters/Strafe/blend_position", input_dir)
 		
 		if input_dir != Vector2.ZERO and en_suelo:
@@ -313,7 +312,7 @@ func saltar(delta):
 
 @rpc("any_peer", "reliable")
 func sincronizar_salto() -> void:
-	if not is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		animation_tree.set("parameters/Transition/transition_request", "Jumping")
 
 func mover_camara(event):
@@ -334,7 +333,7 @@ func ocultar_raton():
 			
 # Nueva función para recibir daño
 func recibir_dano(cantidad: int):
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	vida_actual -= cantidad
@@ -350,7 +349,7 @@ func recibir_dano(cantidad: int):
 
 @rpc("any_peer", "reliable")
 func sincronizar_dano(nueva_vida: int) -> void:
-	if not is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		vida_actual = nueva_vida
 		actualizar_barra_vida()
 		
@@ -372,7 +371,7 @@ func mostrar_efectos_muerte():
 
 # Modificación a la función morir
 func morir():
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
 	emit_signal("personaje_muerto")
@@ -386,7 +385,7 @@ func morir():
 
 @rpc("any_peer", "reliable")
 func sincronizar_muerte() -> void:
-	if not is_multiplayer_authority():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		mostrar_efectos_muerte()
 
 @rpc("authority", "call_local")

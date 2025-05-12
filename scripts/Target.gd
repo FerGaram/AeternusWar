@@ -1,4 +1,4 @@
-extends StaticBody
+extends StaticBody3D
 
 const TARGET_HEALTH = 1
 const TARGET_RESPAWN_TIME = 14
@@ -8,7 +8,7 @@ var broken_target_holder
 var target_collition_shape
 var target_respawn_timer = 0
 
-export (PackedScene) var destroyed_target
+@export var destroyed_target: PackedScene
 
 func _ready():
 	broken_target_holder = get_parent().get_node("Broken_Target_Holder")
@@ -32,7 +32,7 @@ func bullet_hit(damage, bullet_transform):
 		broken_target_holder.add_child(clone)
 		
 		for rigid in clone.get_children():
-			if rigid is RigidBody:
+			if rigid is RigidBody3D:
 				var center_in_rigid_space = broken_target_holder.global_transform.origin - rigid.global_transform.origin
 				var direction = (rigid.transform.origin - center_in_rigid_space).normalized()
 				rigid.apply_impulse(center_in_rigid_space, direction * 12 * damage)

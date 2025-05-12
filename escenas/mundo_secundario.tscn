@@ -7,7 +7,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dq6mykl2prqad" path="res://assets/mapas/survival/Models/OBJ format/rock-flat.obj" id="4_jbiot"]
 [ext_resource type="ArrayMesh" uid="uid://v8xu6k4s8dr8" path="res://assets/mapas/survival/Models/OBJ format/resource-stone.obj" id="5_pyy42"]
 [ext_resource type="ArrayMesh" uid="uid://jo60tr0gfgvv" path="res://assets/mapas/survival/Models/OBJ format/metal-panel.obj" id="6_oq22g"]
-[ext_resource type="PackedScene" path="res://escenas/Target.tscn" id="10_jbiot"]
+[ext_resource type="PackedScene" uid="uid://6c4au1l2pwdb" path="res://escenas/Target.tscn" id="10_jbiot"]
 [ext_resource type="Texture2D" uid="uid://ds0wwjclx5m5e" path="res://assets/space/moon.jpg" id="10_pyy42"]
 [ext_resource type="Texture2D" uid="uid://ctstpm00gonok" path="res://assets/space/earth2.jpg" id="11_pyy42"]
 
