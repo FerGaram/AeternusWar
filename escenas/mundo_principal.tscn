@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c0ky7byg000ca" path="res://assets/sky.png" id="1_mvxp1"]
 [ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://escenas/world_1.tscn" id="2_mvxp1"]
-[ext_resource type="PackedScene" path="res://escenas/Target.tscn" id="3_vk8im"]
+[ext_resource type="PackedScene" uid="uid://6c4au1l2pwdb" path="res://escenas/Target.tscn" id="3_vk8im"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_abb1m"]
 panorama = ExtResource("1_mvxp1")

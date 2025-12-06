@@ -21,7 +21,7 @@ func _ready() -> void:
 # Manejar la entrada para respawn con la tecla R
 func _input(event):
 	if event is InputEvent:
-		if event.is_action_pressed("ui_respawn") or (event is InputEventKey and event.keycode == KEY_R and event.pressed and not event.echo):
+		if event.is_action_pressed("ui_respawn") or (event is InputEventKey and event.keycode == KEY_K and event.pressed and not event.echo):
 			respawn_jugador_local()
 
 func _on_button_host_pressed() -> void:
