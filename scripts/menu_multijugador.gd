@@ -8,6 +8,18 @@ var peer := ENetMultiplayerPeer.new()
 var mapa_instance: Node3D = null
 var spawn_points = []  # Array para almacenar todos los puntos de spawn
 
+# Diccionario para guardar qué personaje tiene cada jugador (CLAVE PARA SINCRONIZACIÓN)
+var personajes_jugadores = {}
+
+# Arrays de escenas de jugadores según el mapa
+var jugadores_mundo_principal = [
+	"res://escenas/Jugador3Final.tscn"
+]
+
+var jugadores_space = [
+	"res://escenas/Jugador_space.tscn",
+]
+
 # Añadir el nodo al grupo para que el jugador pueda encontrarlo
 func _enter_tree():
 	add_to_group("menu_multijugador")
@@ -21,7 +33,7 @@ func _ready() -> void:
 # Manejar la entrada para respawn con la tecla R
 func _input(event):
 	if event is InputEvent:
-		if event.is_action_pressed("ui_respawn") or (event is InputEventKey and event.keycode == KEY_K and event.pressed and not event.echo):
+		if event.is_action_pressed("ui_redo") or (event is InputEventKey and event.keycode == KEY_K and event.pressed and not event.echo):
 			respawn_jugador_local()
 
 func _on_button_host_pressed() -> void:
@@ -41,14 +53,53 @@ func _on_button_join_pressed() -> void:
 	hud.hide()
 	faze.hide()
 
-# Función para crear un jugador para un ID específico
-func _crear_jugador_para_id(id: int) -> void:
-	var player_scene
-	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
-		player_scene = load("res://escenas/JugadorFinal.tscn")
-	else:
-		player_scene = load("res://escenas/Jugador_space.tscn") 
+# Función para obtener el índice de personaje aleatorio según el mapa
+func obtener_indice_jugador_aleatorio() -> int:
+	var escenas_disponibles = []
 	
+	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
+		escenas_disponibles = jugadores_mundo_principal
+	else:
+		escenas_disponibles = jugadores_space
+	
+	return randi() % escenas_disponibles.size()
+
+# Función para cargar una escena de jugador por índice
+func cargar_escena_jugador_por_indice(indice: int) -> PackedScene:
+	var escenas_disponibles = []
+	
+	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
+		escenas_disponibles = jugadores_mundo_principal
+	else:
+		escenas_disponibles = jugadores_space
+	
+	var ruta_escena = escenas_disponibles[indice]
+	print("Cargando escena de jugador: ", ruta_escena)
+	return load(ruta_escena)
+
+# Función para crear un jugador para un ID específico
+func _crear_jugador_para_id(id: int, indice_personaje: int = -1) -> void:
+	# IMPORTANTE: Solo el servidor elige el personaje aleatorio
+	if indice_personaje == -1:
+		if multiplayer.is_server():
+			# El servidor elige el índice aleatorio
+			indice_personaje = obtener_indice_jugador_aleatorio()
+			personajes_jugadores[id] = indice_personaje
+			print("Servidor asignó personaje índice ", indice_personaje, " al jugador ", id)
+			# Sincronizar con todos los clientes
+			rpc("_sync_personaje_jugador", id, indice_personaje)
+		else:
+			# Los clientes esperan a recibir el índice del servidor
+			print("Cliente esperando índice de personaje del servidor...")
+			return
+	
+	# Si ya tenemos el índice guardado, usarlo
+	if personajes_jugadores.has(id):
+		indice_personaje = personajes_jugadores[id]
+	
+	print("Creando jugador ", id, " con personaje índice ", indice_personaje)
+	
+	var player_scene = cargar_escena_jugador_por_indice(indice_personaje)
 	var player_instance = player_scene.instantiate()
 	player_instance.name = str(id)
 	
@@ -66,32 +117,64 @@ func _crear_jugador_para_id(id: int) -> void:
 	else:
 		print("mapa_instance no está cargado")
 
+# RPC para sincronizar qué personaje tiene cada jugador
+@rpc("any_peer", "call_local", "reliable")
+func _sync_personaje_jugador(id: int, indice: int) -> void:
+	personajes_jugadores[id] = indice
+	print("Personaje sincronizado para jugador ", id, ": índice ", indice)
+	
+	# Si el jugador aún no existe, crearlo ahora que tenemos el índice
+	if not get_tree().get_root().get_node_or_null(str(id)):
+		_crear_jugador_para_id(id, indice)
+
 # Cuando un nuevo jugador se conecta
 func _on_peer_connected(id: int) -> void:
 	if multiplayer.is_server():
-		# Crear el jugador para el nuevo cliente
-		call_deferred("_crear_jugador_para_id", id)
+		print("Nuevo jugador conectado: ", id)
 		
-		# Notificar al nuevo cliente sobre todos los jugadores existentes (incluido el host)
-		var jugadores_existentes = [multiplayer.get_unique_id()]  # Empezamos con el host
+		# 1. Elegir personaje aleatorio para el nuevo jugador
+		var indice_personaje = obtener_indice_jugador_aleatorio()
+		personajes_jugadores[id] = indice_personaje
+		
+		# 2. Sincronizar el personaje con TODOS (incluyendo el nuevo cliente)
+		rpc("_sync_personaje_jugador", id, indice_personaje)
+		
+		# 3. Crear el jugador para el nuevo cliente en el servidor
+		call_deferred("_crear_jugador_para_id", id, indice_personaje)
+		
+		# 4. Sincronizar todos los personajes existentes con el nuevo cliente
+		for jugador_id in personajes_jugadores.keys():
+			if jugador_id != id:
+				rpc_id(id, "_sync_personaje_jugador", jugador_id, personajes_jugadores[jugador_id])
+		
+		# 5. Notificar al nuevo cliente sobre todos los jugadores existentes
+		var jugadores_existentes = [multiplayer.get_unique_id()]
 		jugadores_existentes.append_array(multiplayer.get_peers())
 		
 		for jugador_id in jugadores_existentes:
-			if jugador_id != id:  # No notificar al jugador sobre sí mismo
+			if jugador_id != id:
 				rpc_id(id, "_sync_crear_jugador", jugador_id)
 		
-		# Notificar a todos los clientes existentes sobre el nuevo jugador
+		# 6. Notificar a todos los clientes sobre el nuevo jugador
 		rpc("_sync_crear_jugador", id)
 
 # Esta función será llamada remotamente para crear jugadores en todos los clientes
-@rpc
+@rpc("any_peer", "call_local", "reliable")
 func _sync_crear_jugador(id: int) -> void:
 	# No crear el jugador si ya existe
 	if get_tree().get_root().get_node_or_null(str(id)):
+		print("Jugador ", id, " ya existe, saltando creación")
 		return
 	
-	print("Creando jugador remoto con ID: ", id)
-	_crear_jugador_para_id(id)
+	print("Intentando crear jugador remoto con ID: ", id)
+	
+	# Verificar si ya tenemos el índice del personaje
+	if personajes_jugadores.has(id):
+		var indice = personajes_jugadores[id]
+		print("Creando jugador remoto ", id, " con personaje índice ", indice)
+		_crear_jugador_para_id(id, indice)
+	else:
+		print("Esperando sincronización de personaje para ID: ", id)
 
 # Función para colocar al jugador en un punto de spawn aleatorio
 func colocar_jugador_en_spawn_aleatorio(player: Node3D) -> void:
