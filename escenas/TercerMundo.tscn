@@ -1,0 +1,352 @@
+[gd_scene load_steps=12 format=3 uid="uid://djeahb7248xum"]
+
+[ext_resource type="ArrayMesh" uid="uid://f35ahjvgck0u" path="res://assets/mapas/aqua/Models/OBJ format/grass.obj" id="1_8bdl5"]
+[ext_resource type="ArrayMesh" uid="uid://citrar2bbogpl" path="res://assets/mapas/aqua/Models/OBJ format/building-castle.obj" id="2_futod"]
+[ext_resource type="ArrayMesh" uid="uid://bb0cklbcnqc10" path="res://assets/mapas/aqua/Models/OBJ format/building-market.obj" id="3_527gf"]
+[ext_resource type="ArrayMesh" uid="uid://c8ocekw7bkq06" path="res://assets/mapas/survival/Models/OBJ format/tree.obj" id="4_glnag"]
+[ext_resource type="ArrayMesh" uid="uid://bwvbbeqyj1ykl" path="res://assets/mapas/survival/Models/OBJ format/rock-c.obj" id="5_yxgie"]
+[ext_resource type="ArrayMesh" uid="uid://ce3ynb31cfu4y" path="res://assets/mapas/survival/Models/OBJ format/rock-a.obj" id="6_dvkyt"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_527gf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glnag"]
+albedo_color = Color(0.988235, 0.647059, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yxgie"]
+material = SubResource("StandardMaterial3D_glnag")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_527gf"]
+size = Vector3(1, 16.2369, 123.214)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_glnag"]
+size = Vector3(206.523, 15.7346, 1)
+
+[node name="TercerMundo" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -52.5829, 208.845, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 0, 0.466216, 0)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="Piso" type="MeshInstance3D" parent="."]
+transform = Transform3D(178.081, 0, 0, 0, 1, 0, 0, 0, 115.712, 0, 0, 21.294)
+mesh = SubResource("BoxMesh_yxgie")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Piso"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Piso/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 0, 0.466216, 19.2959)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 7.17685, 0.466216, 9.42017)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D4/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, -6.79502, 0.466216, 9.90741)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D5/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
+transform = Transform3D(32.4761, 0, 0, 0, 35.2959, 0, 0, 0, 42.3946, -17.362, -6.41373, 7.08916)
+mesh = ExtResource("2_futod")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D6"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D6/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 6.54523, 0.466216, 30.8426)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D7"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D7/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 6.01865, 0.466216, 40.8407)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D8"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D8/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 3.51654, 0.466216, 51.5452)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D9"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D9/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, -10.5336, 0.466216, 52.0884)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D10"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D10/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, -14.3538, 0.466216, 65.8489)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D11"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D11/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, -2.74664, 0.466216, 65.4867)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D12"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D12/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 10.208, 0.466216, 64.6657)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D13"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D13/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="."]
+transform = Transform3D(32.4761, 0, 0, 0, 35.2959, 0, 0, 0, 42.3946, 63.8275, -6.41373, 50.7806)
+mesh = ExtResource("3_527gf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D14"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D14/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 24.283, 0.466, 65.486)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D15"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D15/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 17.8706, 0.466214, 50.9444)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D16"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D16/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 38.4887, 0.466216, 64.6657)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D17"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D17/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 30.8564, 0.466216, 52.8277)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D18"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D18/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 44.1872, 0.466216, 49.976)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D19"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D19/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 1, 0, 0, 0, 16.7923, 47.0493, 0.466216, 64.6657)
+mesh = ExtResource("1_8bdl5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D20"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D20/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -66.5001, 0.466216, 64.6657)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D21"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D21/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -34.7934, 0.466216, 64.6657)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D22"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D22/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -34.7934, 0.466216, 35.2897)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D23"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D23/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="Arbol" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -61.4473, 0.466216, -4.0717)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Arbol"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arbol/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -67.1125, 0.466216, 20.2958)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D25"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D25/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 35.9454, 0.466216, 20.2958)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D26"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D26/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 65.059, 0.466216, -22.3728)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D27"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D27/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 22.8729, 0.466216, -21.1664)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D28"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D28/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 62.1517, 0.466216, 3.14099)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D29"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D29/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D30" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -43.9991, 0.466216, -23.5598)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D30"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D30/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D31" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 41.4792, 0.466216, -11.1952)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D31"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D31/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D32" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 29.3413, 0.466216, 53.4563)
+mesh = ExtResource("5_yxgie")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D32"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D32/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D33" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, 5.49818, 0.466216, -23.1183)
+mesh = ExtResource("4_glnag")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D33"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D33/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="MeshInstance3D34" type="MeshInstance3D" parent="."]
+transform = Transform3D(14.6104, 0, 0, 0, 12.9777, 0, 0, 0, 16.7923, -4.65417, 0.466216, 53.4563)
+mesh = ExtResource("6_dvkyt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D34"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D34/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_527gf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.8925, -5.87111, 3.44022)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.6715, 10.2346, 21.3864)
+shape = SubResource("BoxShape3D_527gf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.266, 10.2346, 17.8977)
+shape = SubResource("BoxShape3D_527gf")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.8655, 10.4876, 73.2195)
+shape = SubResource("BoxShape3D_glnag")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5478, 10.4876, -38.9994)
+shape = SubResource("BoxShape3D_glnag")

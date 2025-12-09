@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://6c4au1l2pwdb"]
 
 [ext_resource type="Script" uid="uid://ilvmq2f8ipm8" path="res://scripts/Target.gd" id="1"]
-[ext_resource type="PackedScene" path="res://escenas/Broken_Target.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://d03qrj85i3ilt" path="res://escenas/Broken_Target.tscn" id="2"]
 [ext_resource type="Material" path="res://assets/Gamemode_Objects/Metal_Two.material" id="3"]
 [ext_resource type="Material" path="res://assets/Gamemode_Objects/Emissive_Orange.material" id="4"]
 
