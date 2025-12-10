@@ -65,17 +65,12 @@ func _ready():
 		health_bar.visible = true
 		chat_entrada.hide()
 		
-		# Ocultar el modelo del jugador local si lo necesitas
-		# $MeshInstance3D.visible = false  # Descomenta si quieres ocultar el modelo en primera persona
 	else:
 		# Este es un jugador remoto
 		camara.current = false
 		mira.visible = false
 		health_bar.visible = false
 		chat_entrada.hide()
-		
-		# Asegurarse que el jugador remoto sea visible
-		# $MeshInstance3D.visible = true
 		
 	add_to_group("jugador")
 	actualizar_barra_vida()
@@ -95,7 +90,7 @@ func _physics_process(delta):
 	caminar(delta)
 	move_and_slide()
 	aplicar_gravedad(delta)
-	saltar(delta)
+	saltar()
 	
 	# Sincronizar posición y rotación
 	if global_position.distance_to(ultima_posicion) > 0.1 or rotation != ultima_rotacion:
@@ -313,7 +308,7 @@ func aplicar_gravedad(delta):
 		if animation_tree.get("parameters/Transition/current_state") != "Jumping":
 			animation_tree.set("parameters/Transition/transition_request", "Strafe")
 
-func saltar(delta):
+func saltar():
 	if chat_abierto:
 		return
 	

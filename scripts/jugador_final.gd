@@ -30,13 +30,7 @@ signal personaje_muerto
 @onready var mira: TextureRect = $Mira
 
 # Efecto de sonido de daño
-@onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX;
-
-# Variables del chat
-@onready var chat_salida: RichTextLabel = $RichTextLabel
-@onready var chat_entrada: LineEdit = $CanvasLayer/Control/LineEdit
-@onready var chat_text_timer: Timer = $CanvasLayer/Control/LineEdit/Timer
-var chat_abierto := false
+@onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX
 
 # --- VARIABLES PARA RESPAWN ---
 var posicion_respawn: Vector3 = Vector3.ZERO
@@ -66,19 +60,12 @@ func _ready():
 		camara.current = true
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		health_bar.visible = true
-		chat_entrada.hide()
 		
-		# Ocultar el modelo del jugador local si lo necesitas
-		# $MeshInstance3D.visible = false  # Descomenta si quieres ocultar el modelo en primera persona
 	else:
 		# Este es un jugador remoto
 		camara.current = false
 		mira.visible = false
 		health_bar.visible = false
-		chat_entrada.hide()
-		
-		# Asegurarse que el jugador remoto sea visible
-		# $MeshInstance3D.visible = true
 		
 	add_to_group("jugador")
 	actualizar_barra_vida()
@@ -113,9 +100,6 @@ func actualizar_posicion(pos: Vector3, rot: Vector3) -> void:
 		rotation = rot
 
 func respawn():
-	if chat_abierto:
-		return
-	
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
 		
@@ -188,37 +172,13 @@ func _input(event):
 		else:
 			cerrar_menu()
 			contador = 0
-
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_M and !chat_abierto:
-			chat_abierto = true
-			chat_entrada.visible = true
-			chat_entrada.grab_focus()
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			get_viewport().set_input_as_handled()
-			return
-
-		if event.keycode == KEY_ENTER and chat_abierto:
-			_on_line_edit_text_submitted(chat_entrada.text)
-			chat_abierto = false
-			chat_entrada.visible = false
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			return
 			
-		# NUEVO: Salir al menú con ESC (pero no si el chat está abierto)
-		if event.keycode == KEY_ESCAPE and !chat_abierto:
-			volver_al_menu()
-			return
-			
-	if event is InputEventKey and event.keycode == KEY_ESCAPE and chat_abierto:
-		chat_abierto = false
-		chat_entrada.text = ""
-		chat_entrada.visible = false
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		get_viewport().set_input_as_handled()
+	# Salir al menú con ESC
+	if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
+		volver_al_menu()
 		return
 
-# NUEVA FUNCIÓN: Volver al menú principal
+# Función: Volver al menú principal
 func volver_al_menu():
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
@@ -232,8 +192,6 @@ func volver_al_menu():
 	
 	# Cambiar a la escena del menú (ajusta la ruta según tu proyecto)
 	get_tree().change_scene_to_file("res://escenas/menu.tscn")
-	# O si tu menú tiene otro nombre:
-	# get_tree().change_scene_to_file("res://menu.tscn")
 
 func abrir_menu():
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
@@ -260,15 +218,6 @@ func _process(delta):
 	ocultar_raton()
 
 func caminar(delta):
-	if chat_abierto:
-		velocity.x = 0
-		velocity.z = 0
-		# Sincronizar estado idle cuando el chat está abierto
-		if ultimo_input_dir != Vector2.ZERO:
-			ultimo_input_dir = Vector2.ZERO
-			rpc("sincronizar_animacion", Vector2.ZERO, is_on_floor())
-		return
-	
 	var input_dir = Vector2(
 		Input.get_axis("izquierda", "derecha"),
 		Input.get_axis("adelante", "atras")
@@ -317,9 +266,6 @@ func aplicar_gravedad(delta):
 			animation_tree.set("parameters/Transition/transition_request", "Strafe")
 
 func saltar(delta):
-	if chat_abierto:
-		return
-	
 	if Input.is_action_just_pressed("saltar") and is_on_floor():
 		velocity.y = FUERZA_SALTO
 		animation_tree.set("parameters/Transition/transition_request", "Jumping")
@@ -396,19 +342,3 @@ func morir():
 func sincronizar_muerte() -> void:
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		mostrar_efectos_muerte()
-
-@rpc("authority", "call_local")
-func _set_chat_salida_text(text):
-	chat_salida.add_theme_color_override("font_color", Color.BLACK)
-	chat_salida.add_theme_font_size_override("font_size", 22)
-	chat_salida.append_text(text + "\n")
-
-func _on_line_edit_text_submitted(new_text: String):
-	var remitente = name
-	var mensaje = "%s: %s" % [remitente, new_text]
-	rpc("_set_chat_salida_text", mensaje)
-	chat_entrada.text = ""
-	chat_text_timer.start(3)
-
-func _on_timer_timeout():
-	rpc("_set_chat_salida_text", "")

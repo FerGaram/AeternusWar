@@ -65,8 +65,6 @@ func _ready():
 		health_bar.visible = true
 		chat_entrada.hide()
 		
-		# Ocultar el modelo del jugador local si lo necesitas
-		# $MeshInstance3D.visible = false  # Descomenta si quieres ocultar el modelo en primera persona
 	else:
 		# Este es un jugador remoto
 		camara.current = false
@@ -74,8 +72,6 @@ func _ready():
 		health_bar.visible = false
 		chat_entrada.hide()
 		
-		# Asegurarse que el jugador remoto sea visible
-		# $MeshInstance3D.visible = true
 		
 	add_to_group("jugador")
 	actualizar_barra_vida()
