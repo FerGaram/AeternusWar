@@ -7,8 +7,11 @@ var mapa_instance: Node3D = null
 var menu_personaje_instance: Node = null
 
 func _ready() -> void:
-	if game_state.mapa_seleccionado != "":
-		cargar_mapa(game_state.mapa_seleccionado)
+	# Se resetea la selección de mapa
+	game_state.mapa_seleccionado = ""
+#	if game_state.mapa_seleccionado != "":
+#		cargar_mapa(game_state.mapa_seleccionado)
+#		faze.hide()
 
 func _on_button_mapa_1_pressed() -> void:
 	game_state.mapa_seleccionado = "res://escenas/mundo_principal.tscn"
