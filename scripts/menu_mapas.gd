@@ -40,10 +40,10 @@ func cargar_mapa(mapa_path: String) -> void:
 func _on_mapa_cargado() -> void:
 	var player_scene
 	GameState.es_juego_local=true
-	if game_state.mapa_seleccionado == "res://escenas/mundo_principal.tscn":
-		player_scene = load("res://escenas/JugadorFinal.tscn")
-	else:
+	if game_state.mapa_seleccionado == "res://escenas/mundo_secundario.tscn":
 		player_scene = load("res://escenas/Jugador_space.tscn")
+	else:
+		player_scene = load("res://escenas/JugadorFinal.tscn")
 
 	var player_instance = player_scene.instantiate()
 	player_instance.scale = Vector3(0.005, 0.005, 0.005)
