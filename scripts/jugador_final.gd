@@ -294,20 +294,29 @@ func ocultar_raton():
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			
 func recibir_dano(cantidad: int):
+	print("  recibir_dano() llamada - Jugador: ", name, " Cantidad: ", cantidad)
+	print("   Vida antes: ", vida_actual)
+	print("   Tiene autoridad: ", is_multiplayer_authority())
+	print("   Es juego local: ", GameState.es_juego_local)
+	
+	# En single player o si tenemos autoridad, aplicar el daño
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
+		print("     No tiene autoridad y no es juego local, ignorando")
 		return
 	
-	# Restar daño a la vida
 	vida_actual -= cantidad
 	vida_actual = max(vida_actual, 0)
 	actualizar_barra_vida()
 	
-	# Reproducir sonido de daño
-	damage_sfx.play()
+	print("   Vida después: ", vida_actual)
+	print("     Daño aplicado")
 	
-	rpc("sincronizar_dano", vida_actual)
+	# Solo sincronizar en multijugador
+	if not GameState.es_juego_local:
+		rpc("sincronizar_dano", vida_actual)
 	
 	if vida_actual <= 0:
+		print("     Vida = 0, muriendo")
 		morir()
 
 @rpc("any_peer", "reliable")

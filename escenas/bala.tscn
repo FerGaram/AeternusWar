@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://30an1rs3pb72"]
 
-[ext_resource type="Script" uid="uid://da6nmsmdde74m" path="res://escenas/bala.gd" id="1_2y4dy"]
+[ext_resource type="Script" uid="uid://da6nmsmdde74m" path="res://scripts/bala.gd" id="1_2y4dy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2qc4h"]
 radius = 0.1

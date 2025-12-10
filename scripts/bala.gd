@@ -80,18 +80,18 @@ func _on_body_entered(body):
 		
 		# Aplicar daño
 		if body.has_method("recibir_dano"):
-			print("Aplicando ", damage, " de daño a jugador ", hit_player_id)
+			print("   💔 Aplicando ", damage, " de daño a jugador ", hit_player_id)
 			
-			# El daño siempre se aplica en el jugador con autoridad
-			if body.is_multiplayer_authority():
-				print("Jugador tiene autoridad, aplicando daño directo")
+			# En single player o si el jugador tiene autoridad, aplicar directo
+			if GameState.es_juego_local or body.is_multiplayer_authority():
+				print("   ✅ Single player o autoridad local, aplicando daño directo")
 				body.recibir_dano(damage)
 			else:
-				print("Jugador remoto, enviando RPC de daño")
-				# Si el jugador es remoto, enviar RPC para que aplique el daño
+				print("   📡 Jugador remoto en multijugador, enviando RPC de daño")
+				# Si el jugador es remoto en multijugador, enviar RPC
 				body.rpc_id(body.get_multiplayer_authority(), "recibir_dano", damage)
 		else:
-			print("El cuerpo no tiene método recibir_dano()")
+			print("   ⚠️ El cuerpo no tiene método recibir_dano()")
 	else:
 		print("No es un jugador, es: ", body.get_class())
 	
@@ -114,5 +114,5 @@ func _on_area_entered(area):
 
 # Crear efecto visual de impacto (opcional)
 func crear_efecto_impacto():
-	# Aquí puedes instanciar partículas de impacto
+	# Aquí  instanciar partículas de impacto
 	pass

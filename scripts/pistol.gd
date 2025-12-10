@@ -35,6 +35,20 @@ func _ready() -> void:
 	label.add_theme_constant_override("outline_size", 3)
 	label.text = "[b]" + str(ammo) + "[/b] /[i]" + str(max_ammo) + "[/i] "
 	
+	# OBTENER REFERENCIA AL JUGADOR (DEBUG)
+	var player_direct = get_parent()
+	var player_grandparent = get_parent().get_parent()
+	
+	if player_grandparent is CharacterBody3D:
+		player = player_grandparent
+		print("DEBUG PISTOLA: Jugador encontrado en el abuelo. Nombre:", player.name)
+	elif player_direct is CharacterBody3D:
+		player = player_direct
+		print("DEBUG PISTOLA: Jugador encontrado en el padre. Nombre:", player.name)
+	else:
+		player = null
+		print("DEBUG PISTOLA: ERROR - No se encontró el nodo jugador válido.")
+	
 	# Obtener referencia al jugador
 	player = get_parent().get_parent()
 	
@@ -62,28 +76,33 @@ func play_move():
 	if anim_player.current_animation != "shoot" and anim_player.current_animation != "reload":
 		anim_player.play("move")
 
-# Función para disparar
+# Función para disparar (VERSIÓN DEFINITIVA Y ROBUSTA)
 func shoot():
-	if ammo > 0 and anim_player.current_animation != "reload":
-		# Detiene la animación anterior y reproduce 'shoot'
-		anim_player.stop()
-		anim_player.play("shoot")
-		# Reproduce el efecto de partículas
-		muzzle_flash.restart()
-		muzzle_flash.emitting = true
-		# Reproduce el efecto de sonido de disparo
-		disparo_sfx.play()
+	# 1. Comprobación de estado
+	if ammo <= 0 or anim_player.current_animation == "reload":
+		return
 		
-		# NUEVO: Instanciar y disparar la bala
-		disparar_bala()
-		
+	# 2. LÓGICA LOCAL DEL DISPARO
+	anim_player.stop()
+	anim_player.play("shoot")
+	muzzle_flash.restart()
+	muzzle_flash.emitting = true
+	disparo_sfx.play()
+	
+	# 3. CREACIÓN DE LA BALA (ESTA LLAMADA ES LA QUE QUEREMOS GARANTIZAR)
+	disparar_bala() 
+	
+	# 4. LÓGICA MULTIJUGADOR (AISLADA)
+	# Solo ejecutar si hay un entorno de red activo
+	if multiplayer.has_multiplayer_peer():
 		# Sincronizar el disparo en red
-		if player.is_multiplayer_authority() or (player.has_method("is_multiplayer_authority") and player.is_multiplayer_authority()):
+		if player.is_multiplayer_authority():
+			# Si tiene autoridad (cliente o servidor), envía el RPC
 			player.rpc("sincronizar_disparo", player.global_position, player.get_node("Camera3D").global_rotation)
-		
-		# Decrementa la munición actual
-		ammo -= 1
-		actualizar_contador_municion()
+	
+	# 5. ACTUALIZACIÓN FINAL DE ESTADO
+	ammo -= 1
+	actualizar_contador_municion()
 
 # NUEVA función para disparar la bala
 func disparar_bala():
@@ -92,65 +111,82 @@ func disparar_bala():
 		return
 	
 	if not player:
-		print("  ERROR: player es null")
+		print("  Player es null")
 		return
 	
-	# Solo el jugador con autoridad dispara balas
-	if not player.is_multiplayer_authority():
-		return
+	# 1. Determinar el modo de juego
+	var es_single_player = GameState.es_juego_local
+	var is_multiplayer_active = multiplayer.has_multiplayer_peer()
 	
-	# Obtener la posición y dirección del disparo
+	print("🎮 Disparando - Single Player: ", es_single_player, " | Multiplayer: ", is_multiplayer_active)
+	
+	# 2. Control de Autoridad
+	# En single player: siempre disparar
+	# En multijugador: solo si tienes autoridad
+	if not es_single_player:
+		if is_multiplayer_active and not player.is_multiplayer_authority():
+			print("    No tengo autoridad en multijugador, no disparo")
+			return
+	
+	# 3. Obtener posición y dirección del disparo
 	var camera = player.get_node("Camera3D")
 	if not camera:
-		print("  ERROR: No se encontró Camera3D")
+		print("    ERROR: No se encontró Camera3D")
 		return
 	
 	var spawn_pos = bullet_spawn.global_position
 	var direction = -camera.global_transform.basis.z
-	var shooter_id = player.name.to_int()
 	
-	print("  Disparando bala desde jugador ", shooter_id)
-	
-	# NUEVO: Crear bala local instantáneamente para feedback inmediato
-	var bullet_local = bullet_scene.instantiate()
-	bullet_local.global_position = spawn_pos
-	bullet_local.set_direction(direction)
-	bullet_local.shooter_id = shooter_id
-	bullet_local.damage = damage
-	# Marcar como bala local (para no causar daño doble)
-	bullet_local.set_meta("is_local_prediction", true)
-	get_tree().get_root().add_child(bullet_local)
-	print("     Bala local creada para feedback inmediato")
-	
-	# Sincronizar con el servidor para que otros jugadores la vean
-	if multiplayer.is_server():
-		# Si somos el servidor, llamar directamente
-		print("     Soy el servidor, spawneando bala directamente")
-		var menu = buscar_menu_multijugador()
-		if menu and menu.has_method("spawn_bullet"):
-			menu.spawn_bullet(bullet_scene, spawn_pos, direction, shooter_id, damage)
-			print("     Bala sincronizada por servidor")
-		else:
-			print("     ERROR: Menu no encontrado o sin spawn_bullet()")
-			print("       Menu: ", menu)
-			if menu:
-				print("       Tiene spawn_bullet: ", menu.has_method("spawn_bullet"))
+	# 4. Shooter ID
+	var shooter_id = 0
+	if is_multiplayer_active:
+		shooter_id = player.name.to_int()
 	else:
-		# Si somos cliente, pedir al servidor
-		print("     Soy cliente, enviando RPC al servidor")
-		print("       Player: ", player.name, " ID: ", shooter_id)
+		shooter_id = player.get_instance_id()  # ID único en single player
+	
+	print("    Spawn pos: ", spawn_pos)
+	print("    Direction: ", direction)
+	print("    Shooter ID: ", shooter_id)
+	
+	# 5. CREAR BALA
+	var bullet = bullet_scene.instantiate()
+	bullet.global_position = spawn_pos
+	bullet.set_direction(direction)
+	bullet.shooter_id = shooter_id
+	bullet.damage = damage
+	
+	# En multijugador, marcar como predicción local
+	if is_multiplayer_active:
+		bullet.set_meta("is_local_prediction", true)
+		print("    Bala marcada como predicción local")
+	
+	# Añadir la bala a la escena
+	get_tree().get_root().add_child(bullet)
+	print("    ¡BALA CREADA Y AÑADIDA A LA ESCENA!")
+	
+	# 6. SINCRONIZACIÓN (SOLO EN MULTIJUGADOR)
+	if is_multiplayer_active:
+		print("  🌐 Sincronizando en red...")
+		var menu = buscar_menu_multijugador()
 		
-		# Verificar que player existe
-		if player and player.has_method("rpc_id"):
-			player.rpc_id(1, "solicitar_spawn_bala", spawn_pos, direction, shooter_id, damage)
-			print("     RPC enviado a servidor (ID: 1)")
+		if multiplayer.is_server():
+			print("    → Soy servidor, spawneando bala oficial")
+			if menu and menu.has_method("spawn_bullet"):
+				menu.spawn_bullet(bullet_scene, spawn_pos, direction, shooter_id, damage)
+				print("      Bala oficial spawneada")
+			else:
+				print("      Menu no encontrado")
 		else:
-			print("     ERROR: No se puede enviar RPC")
-			print("       Player existe: ", player != null)
-			if player:
-				print("       Tiene rpc_id: ", player.has_method("rpc_id"))
+			print("    → Soy cliente, enviando RPC al servidor")
+			if player and player.has_method("rpc_id"):
+				player.rpc_id(1, "solicitar_spawn_bala", spawn_pos, direction, shooter_id, damage)
+				print("      RPC enviado")
+			else:
+				print("      No puedo enviar RPC")
+	else:
+		print("  🎮 Modo single player, no se necesita sincronización")
 
-# Función para buscar el menú multijugador
+
 func buscar_menu_multijugador():
 	# Buscar en el grupo
 	var nodes = get_tree().get_nodes_in_group("menu_multijugador")
@@ -229,7 +265,7 @@ func solicitar_spawn_bala(spawn_pos: Vector3, direction: Vector3, shooter_id: in
 	if not multiplayer.is_server():
 		return
 	
-	print("🌐 Servidor recibió solicitud de bala de jugador ", shooter_id)
+	print("  Servidor recibió solicitud de bala de jugador ", shooter_id)
 	
 	# Buscar el menú multijugador
 	var menu = buscar_menu_multijugador()
