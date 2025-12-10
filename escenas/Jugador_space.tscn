@@ -1,10 +1,11 @@
-[gd_scene load_steps=44 format=4 uid="uid://b7l1luebam224"]
+[gd_scene load_steps=45 format=4 uid="uid://b7l1luebam224"]
 
 [ext_resource type="Script" uid="uid://bc8bln2uo2dwx" path="res://scripts/jugador_space.gd" id="1_pnnf6"]
 [ext_resource type="Texture2D" uid="uid://b3wlvpxco8hg1" path="res://assets/models/AllBasicAnimations-1745095376497_0.png" id="2_l72r1"]
 [ext_resource type="Texture2D" uid="uid://duy4lwhr8k6mc" path="res://assets/models/AllBasicAnimations-1745095376497_1.png" id="3_ttu5d"]
 [ext_resource type="PackedScene" uid="uid://dvewpcl6vbtso" path="res://escenas/pistol.tscn" id="4_qe2j8"]
 [ext_resource type="Texture2D" uid="uid://bbim5eogydud2" path="res://addons/kenney_particle_pack/circle_05.png" id="5_ttu5d"]
+[ext_resource type="AudioStream" uid="uid://bt6eyycceufvb" path="res://assets/sfx/roblox-death-sound_1_fit.mp3" id="6_ttu5d"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yntkb"]
 radius = 9.96484
@@ -7645,3 +7646,43 @@ texture = ExtResource("5_ttu5d")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_yntkb")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -220.0
+offset_right = 454.0
+offset_bottom = -36.0
+grow_vertical = 0
+scroll_active = false
+scroll_following = true
+vertical_alignment = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 455.0
+grow_vertical = 0
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/LineEdit"]
+
+[node name="DamageSFX" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 5.21678, 68.9984, -18.3769)
+stream = ExtResource("6_ttu5d")
+volume_db = -30.0
