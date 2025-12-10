@@ -1,6 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://nrdssxi4wyny"]
+[gd_scene load_steps=26 format=3 uid="uid://nrdssxi4wyny"]
 
 [ext_resource type="Texture2D" uid="uid://bxjcjdjks86ph" path="res://assets/space/starts.jpg" id="1_jbiot"]
+[ext_resource type="Script" uid="uid://cba0isse5i80n" path="res://scripts/mundo_secundario.gd" id="1_oq22g"]
 [ext_resource type="ArrayMesh" uid="uid://y8jdk648bs3k" path="res://assets/mapas/survival/Models/OBJ format/resource-stone-large.obj" id="1_wjfp3"]
 [ext_resource type="ArrayMesh" uid="uid://cot1a2m5rsfla" path="res://assets/mapas/survival/Models/OBJ format/rock-b.obj" id="2_1y7me"]
 [ext_resource type="ArrayMesh" uid="uid://c7kgbtyd5grmb" path="res://assets/mapas/survival/Models/OBJ format/rock-flat-grass.obj" id="3_gma3o"]
@@ -9,6 +10,7 @@
 [ext_resource type="ArrayMesh" uid="uid://jo60tr0gfgvv" path="res://assets/mapas/survival/Models/OBJ format/metal-panel.obj" id="6_oq22g"]
 [ext_resource type="PackedScene" uid="uid://6c4au1l2pwdb" path="res://escenas/Target.tscn" id="10_jbiot"]
 [ext_resource type="Texture2D" uid="uid://ds0wwjclx5m5e" path="res://assets/space/moon.jpg" id="10_pyy42"]
+[ext_resource type="AudioStream" uid="uid://bjax63v75exa5" path="res://assets/music/segundoMundo.mp3" id="11_oq22g"]
 [ext_resource type="Texture2D" uid="uid://ctstpm00gonok" path="res://assets/space/earth2.jpg" id="11_pyy42"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_oq22g"]
@@ -61,6 +63,7 @@ radius = 5.0
 height = 10.0
 
 [node name="Node3D" type="Node3D"]
+script = ExtResource("1_oq22g")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_p8y3u")
@@ -360,3 +363,9 @@ transform = Transform3D(0.864962, -0.023637, -0.50128, 0.356532, 0.731909, 0.580
 
 [node name="Target_Whole6" parent="." groups=["singleplayer_only"] instance=ExtResource("10_jbiot")]
 transform = Transform3D(-0.993347, 0.00217265, -0.115142, -0.0796204, -0.735325, 0.673022, -0.0832045, 0.677712, 0.730606, -4.98114, 7.07689, 3.71884)
+
+[node name="bgmPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_oq22g")
+autoplay = true
+
+[connection signal="finished" from="bgmPlayer" to="." method="_on_bgm_player_finished"]
