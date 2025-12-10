@@ -1,8 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf1wb1p7sxwsg"]
+[gd_scene load_steps=9 format=3 uid="uid://cf1wb1p7sxwsg"]
 
+[ext_resource type="Script" uid="uid://cp8crowqshbum" path="res://scripts/mundo_principal.gd" id="1_813et"]
 [ext_resource type="Texture2D" uid="uid://c0ky7byg000ca" path="res://assets/sky.png" id="1_mvxp1"]
 [ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://escenas/world_1.tscn" id="2_mvxp1"]
 [ext_resource type="PackedScene" uid="uid://6c4au1l2pwdb" path="res://escenas/Target.tscn" id="3_vk8im"]
+[ext_resource type="AudioStream" uid="uid://dr02o61eo2d6s" path="res://assets/music/primerMundo.mp3" id="4_abb1m"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_abb1m"]
 panorama = ExtResource("1_mvxp1")
@@ -20,6 +22,7 @@ tonemap_white = 0.68
 glow_enabled = true
 
 [node name="mundo_principal" type="Node3D"]
+script = ExtResource("1_813et")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_vk8im")
@@ -53,3 +56,9 @@ transform = Transform3D(-0.08046, 0.0188047, -0.996581, 1.15948e-10, 0.999822, 0
 
 [node name="Target_Whole5" parent="." groups=["singleplayer_only"] instance=ExtResource("3_vk8im")]
 transform = Transform3D(0.133436, 0.241427, -0.961201, -0.030561, 0.970416, 0.239499, 0.990586, -0.00258258, 0.136867, -25.7108, 16.5412, -11.6495)
+
+[node name="bgmPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_abb1m")
+autoplay = true
+
+[connection signal="finished" from="bgmPlayer" to="." method="_on_bgm_player_finished"]
