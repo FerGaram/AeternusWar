@@ -156,9 +156,11 @@ func disparar_bala():
 	bullet.damage = damage
 	
 	# En multijugador, marcar como predicción local
-	if is_multiplayer_active:
+	if not es_single_player and is_multiplayer_active:
 		bullet.set_meta("is_local_prediction", true)
 		print("    Bala marcada como predicción local")
+	else:
+		print("    Bala REAL (puede causar daño)")
 	
 	# Añadir la bala a la escena
 	get_tree().get_root().add_child(bullet)
@@ -166,7 +168,7 @@ func disparar_bala():
 	
 	# 6. SINCRONIZACIÓN (SOLO EN MULTIJUGADOR)
 	if is_multiplayer_active:
-		print("  🌐 Sincronizando en red...")
+		print("    Sincronizando en red...")
 		var menu = buscar_menu_multijugador()
 		
 		if multiplayer.is_server():

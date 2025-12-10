@@ -28,7 +28,7 @@ func _physics_process(delta):
 func bullet_hit(damage, bullet_transform):
 	current_health -= damage
 	if current_health <= 0:
-		var clone = destroyed_target.instance()
+		var clone = destroyed_target.instantiate()
 		broken_target_holder.add_child(clone)
 		
 		for rigid in clone.get_children():

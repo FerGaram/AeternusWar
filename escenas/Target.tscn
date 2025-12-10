@@ -39,6 +39,8 @@ size = Vector3(5.98642, 5.97358, 0.42298)
 [node name="Target_Whole" type="Node3D"]
 
 [node name="Target" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1")
 destroyed_target = ExtResource("2")
 

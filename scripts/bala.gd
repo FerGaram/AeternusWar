@@ -58,42 +58,57 @@ func _on_body_entered(body):
 	print("   Shooter ID: ", shooter_id)
 	print("   Es bala local: ", has_meta("is_local_prediction"))
 	
-	# Verificar si golpeó a un jugador
+		# CASO 1: Golpeó a un JUGADOR
 	if body.is_in_group("jugador"):
 		var hit_player_id = body.name.to_int()
-		print("JUGADOR DETECTADO! Hit Player ID: ", hit_player_id)
+		print("     JUGADOR DETECTADO! Hit Player ID: ", hit_player_id)
 		
 		# No hacer daño al jugador que disparó
 		if hit_player_id == shooter_id:
-			print("Bala del mismo jugador, no hace daño")
+			print("     Bala del mismo jugador, no hace daño")
 			hit_something = true
 			queue_free()
 			return
 		
 		# Si es una bala de predicción local, no aplicar daño
-		# (el daño lo aplicará la bala sincronizada del servidor)
 		if has_meta("is_local_prediction"):
-			print("Bala de predicción local, ignorando daño")
+			print("     Bala de predicción local, ignorando daño")
 			hit_something = true
 			queue_free()
 			return
 		
-		# Aplicar daño
+		# Aplicar daño al jugador
 		if body.has_method("recibir_dano"):
-			print("   💔 Aplicando ", damage, " de daño a jugador ", hit_player_id)
+			print("     Aplicando ", damage, " de daño a jugador ", hit_player_id)
 			
-			# En single player o si el jugador tiene autoridad, aplicar directo
 			if GameState.es_juego_local or body.is_multiplayer_authority():
-				print("   ✅ Single player o autoridad local, aplicando daño directo")
+				print("     Aplicando daño directo")
 				body.recibir_dano(damage)
 			else:
-				print("   📡 Jugador remoto en multijugador, enviando RPC de daño")
-				# Si el jugador es remoto en multijugador, enviar RPC
+				print("     Enviando RPC de daño")
 				body.rpc_id(body.get_multiplayer_authority(), "recibir_dano", damage)
 		else:
-			print("   ⚠️ El cuerpo no tiene método recibir_dano()")
+			print("     El jugador no tiene método recibir_dano()")
+	
+	# CASO 2: Golpeó un TARGET (objetivo de práctica)
+	elif body.has_method("bullet_hit"):
+		print("     TARGET DETECTADO!")
+		
+		# No aplicar daño con balas de predicción local (evita daño doble)
+		if has_meta("is_local_prediction"):
+			print("     Bala de predicción local, ignorando target")
+			hit_something = true
+			queue_free()
+			return
+		
+		# Llamar a la función bullet_hit del target
+		print("     Aplicando ", damage, " de daño al target")
+		body.bullet_hit(damage, global_transform)
+		print("     Target impactado!")
+	
+	# CASO 3: Golpeó otra cosa (pared, suelo, etc)
 	else:
-		print("No es un jugador, es: ", body.get_class())
+		print("     Colisión con: ", body.get_class())
 	
 	# Destruir la bala al colisionar
 	hit_something = true
