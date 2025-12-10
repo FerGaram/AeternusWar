@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://cf1wb1p7sxwsg"]
 
-[ext_resource type="Script" path="res://scripts/mundo_principal.gd" id="1_813et"]
+[ext_resource type="Script" uid="uid://cp8crowqshbum" path="res://scripts/mundo_principal.gd" id="1_813et"]
 [ext_resource type="Texture2D" uid="uid://c0ky7byg000ca" path="res://assets/sky.png" id="1_mvxp1"]
 [ext_resource type="PackedScene" uid="uid://dpcgpv5m5g5of" path="res://escenas/world_1.tscn" id="2_mvxp1"]
 [ext_resource type="PackedScene" uid="uid://6c4au1l2pwdb" path="res://escenas/Target.tscn" id="3_vk8im"]

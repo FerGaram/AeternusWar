@@ -234,9 +234,9 @@ func cargar_mapa(mapa: String) -> void:
 	add_child(mapa_instance)
 
 	var mp_api = get_tree().get_multiplayer()
-	if mp_api.multiplayer_peer != null:
-		for node in get_tree().get_nodes_in_group("singleplayer_only"):
-			node.queue_free()
+	#if mp_api.multiplayer_peer != null:
+	#	for node in get_tree().get_nodes_in_group("singleplayer_only"):
+	#		node.queue_free()
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://escenas/menu_mapas.tscn")
