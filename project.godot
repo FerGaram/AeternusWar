@@ -93,6 +93,9 @@ recargar={
 
 [layer_names]
 
+3d_render/layer_1="Jugadores"
+3d_render/layer_2="Balas"
+3d_render/layer_3="Mundo"
 3d_physics/layer_1="mapa"
 3d_physics/layer_2="jugadores"
 3d_physics/layer_3="disparos"

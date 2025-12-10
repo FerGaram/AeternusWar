@@ -3,6 +3,8 @@ extends Control
 @onready var hud: CenterContainer = $CenterContainer
 @onready var faze: TextureRect = $TextureRect
 @onready var game_state: Node = get_node("/root/GameState")
+# Referencia al MultiplayerSpawner para las balas
+@onready var bullet_spawner: MultiplayerSpawner = $BulletSpawner
 
 var peer := ENetMultiplayerPeer.new()
 var mapa_instance: Node3D = null
@@ -249,3 +251,21 @@ func respawn_jugador_local() -> void:
 		print("Jugador respawneado en una ubicación aleatoria")
 	else:
 		print("No se encontró el jugador local")
+
+# Función para spawnear una bala (llamada desde el jugador)
+func spawn_bullet(bullet_scene: PackedScene, spawn_pos: Vector3, direction: Vector3, shooter_id: int, damage: int):
+	# Solo el servidor puede spawnear objetos
+	if not multiplayer.is_server():
+		return
+	
+	# Instanciar la bala
+	var bullet = bullet_scene.instantiate()
+	bullet.global_position = spawn_pos
+	bullet.set_direction(direction)
+	bullet.shooter_id = shooter_id
+	bullet.damage = damage
+	
+	# Añadir como hijo del nodo que tiene el MultiplayerSpawner
+	add_child(bullet)
+	
+	print("🌐 Servidor spawneó bala desde jugador ", shooter_id)

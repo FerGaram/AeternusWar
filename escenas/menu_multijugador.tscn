@@ -68,6 +68,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_nebsv")
 text = "ATRAS
 "
 
+[node name="BulletSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://30an1rs3pb72")
+spawn_path = NodePath("..")
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Button-Host" to="." method="_on_button_host_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Button-Join" to="." method="_on_button_join_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
