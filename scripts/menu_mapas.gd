@@ -19,6 +19,11 @@ func _on_button_mapa_2_pressed() -> void:
 	game_state.mapa_seleccionado = "res://escenas/mundo_secundario.tscn"
 	cargar_mapa(game_state.mapa_seleccionado)
 	faze.hide()
+	
+func _on_button_mapa_3_pressed() -> void:
+	game_state.mapa_seleccionado = "res://escenas/TercerMundo.tscn"
+	cargar_mapa(game_state.mapa_seleccionado)
+	faze.hide()
 
 func cargar_mapa(mapa_path: String) -> void:
 	if mapa_instance == null:

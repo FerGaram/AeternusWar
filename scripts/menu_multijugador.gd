@@ -13,7 +13,9 @@ var personajes_jugadores = {}
 
 # Arrays de escenas de jugadores según el mapa
 var jugadores_mundo_principal = [
-	"res://escenas/Jugador3Final.tscn"
+	"res://escenas/Jugador3Final.tscn",
+	"res://escenas/Jugador2Final.tscn",
+	"res://escenas/JugadorFinal.tscn"
 ]
 
 var jugadores_space = [

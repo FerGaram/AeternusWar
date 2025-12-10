@@ -1,10 +1,11 @@
-[gd_scene load_steps=13 format=3 uid="uid://bsuytii61aiyy"]
+[gd_scene load_steps=14 format=3 uid="uid://bsuytii61aiyy"]
 
 [ext_resource type="Script" uid="uid://crbj4etsfsont" path="res://scripts/menu_mapas_multi.gd" id="1_kl7qd"]
 [ext_resource type="Texture2D" uid="uid://b4x1ccsfmwbvj" path="res://assets/—Pngtree—military war style game cg_2395591.png" id="2_hh5hj"]
 [ext_resource type="Texture2D" uid="uid://ti0n1bxsjtqa" path="res://assets/nava1.png" id="3_bqnc4"]
 [ext_resource type="Texture2D" uid="uid://djebwbhkeknhj" path="res://assets/mapa1.png" id="4_pyx7g"]
 [ext_resource type="Texture2D" uid="uid://b3exca42gyhy4" path="res://assets/mapa2.png" id="5_id1kl"]
+[ext_resource type="Texture2D" uid="uid://dq57yamcajdj0" path="res://assets/Mapa3.png" id="6_hh5hj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7cbm8"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -75,9 +76,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -389.0
+offset_left = -509.0
 offset_top = -156.0
-offset_right = 389.0
+offset_right = 520.0
 offset_bottom = 156.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -85,10 +86,10 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kgp2r")
 
 [node name="Button-Mapa1" type="Button" parent="."]
 layout_mode = 2
-offset_left = 212.0
-offset_top = 202.0
-offset_right = 1094.0
-offset_bottom = 730.0
+offset_left = 96.0
+offset_top = 206.0
+offset_right = 978.0
+offset_bottom = 734.0
 scale = Vector2(0.335361, 0.410461)
 theme_override_styles/hover = SubResource("StyleBoxFlat_vo61k")
 icon = ExtResource("4_pyx7g")
@@ -116,10 +117,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 64.5
-offset_top = -121.5
-offset_right = 1021.5
-offset_bottom = 421.5
+offset_left = -144.0
+offset_top = -115.0
+offset_right = 813.0
+offset_bottom = 428.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.305058, 0.393219)
@@ -139,6 +140,39 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 50
 text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button-Mapa3" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 188.0
+offset_top = -114.0
+offset_right = 1145.0
+offset_bottom = 429.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.305058, 0.393219)
+theme_override_styles/hover = SubResource("StyleBoxFlat_rverh")
+icon = ExtResource("6_hh5hj")
+
+[node name="Space" type="Label" parent="Button-Mapa3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -506.5
+offset_top = 543.0
+offset_right = 496.5
+offset_bottom = 680.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 50
+text = "Castle"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -164,10 +198,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 209.0
-offset_top = 400.0
-offset_right = 409.0
-offset_bottom = 463.0
+offset_left = 18.0
+offset_top = 410.0
+offset_right = 174.0
+offset_bottom = 459.0
 grow_horizontal = 2
 rotation = -0.689907
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -180,3 +214,4 @@ vertical_alignment = 1
 [connection signal="pressed" from="Button-Return" to="." method="_on_button_return_pressed"]
 [connection signal="pressed" from="Button-Mapa1" to="." method="_on_button_mapa_1_pressed"]
 [connection signal="pressed" from="Button-Mapa2" to="." method="_on_button_mapa_2_pressed"]
+[connection signal="pressed" from="Button-Mapa3" to="." method="_on_button_mapa_3_pressed"]
