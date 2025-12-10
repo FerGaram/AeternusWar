@@ -29,6 +29,9 @@ signal personaje_muerto
 # Punto de mira
 @onready var mira: TextureRect = $Mira
 
+# Efecto de sonido de daño
+@onready var damage_sfx: AudioStreamPlayer3D = $DamageSFX;
+
 # Variables del chat
 @onready var chat_salida: RichTextLabel = $RichTextLabel
 @onready var chat_entrada: LineEdit = $CanvasLayer/Control/LineEdit
@@ -325,10 +328,14 @@ func ocultar_raton():
 func recibir_dano(cantidad: int):
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
 		return
-		
+	
+	# Restar daño a la vida
 	vida_actual -= cantidad
 	vida_actual = max(vida_actual, 0)
 	actualizar_barra_vida()
+	
+	# Reproducir sonido de daño
+	damage_sfx.play()
 	
 	rpc("sincronizar_dano", vida_actual)
 	

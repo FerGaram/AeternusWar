@@ -1,8 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://dvewpcl6vbtso"]
+[gd_scene load_steps=18 format=3 uid="uid://dvewpcl6vbtso"]
 
 [ext_resource type="PackedScene" uid="uid://don2arf2jfp3d" path="res://assets/models/pistol/scene.gltf" id="1_d0h7g"]
 [ext_resource type="Script" uid="uid://vundkn3rgs1o" path="res://scripts/pistol.gd" id="1_o45wa"]
 [ext_resource type="Texture2D" uid="uid://dxg2c7n6utmvp" path="res://addons/kenney_particle_pack/star_06.png" id="3_pwtpm"]
+[ext_resource type="AudioStream" uid="uid://b70io3tmcyjvs" path="res://assets/sfx/pistol-shot.mp3" id="4_muogo"]
+[ext_resource type="AudioStream" uid="uid://b0ym40k2gyccv" path="res://assets/sfx/reload.mp3" id="5_7nqhc"]
 
 [sub_resource type="Gradient" id="Gradient_muogo"]
 offsets = PackedFloat32Array(0, 0.218487, 1)
@@ -213,5 +215,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_pwtpm")
 bbcode_enabled = true
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="DisparoSFX" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.162)
+stream = ExtResource("4_muogo")
+max_polyphony = 3
+
+[node name="RecargaSFX" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0580192, 0)
+stream = ExtResource("5_7nqhc")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

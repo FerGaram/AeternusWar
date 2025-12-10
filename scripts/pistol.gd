@@ -6,6 +6,10 @@ extends Node3D
 @onready var muzzle_flash: GPUParticles3D = $Sketchfab_Scene/Muzzle
 # Referencia al RichTextLabel
 @onready var label: RichTextLabel = $Contador_Municion
+# Referencia al efecto de sonido de disparo
+@onready var disparo_sfx: AudioStreamPlayer3D = $DisparoSFX;
+# Referencia al efecto de sonido de recarga
+@onready var recarga_sfx: AudioStreamPlayer3D = $RecargaSFX;
 
 # Munición máxima del arma
 @export var max_ammo = 12
@@ -40,6 +44,8 @@ func shoot():
 		# Reproduce el efecto de partículas
 		muzzle_flash.restart()
 		muzzle_flash.emitting = true
+		# Reproduce el efecto de sonido de disparo
+		disparo_sfx.play()
 		# Decrementa la munición actual
 		ammo -= 1
 		if ammo > max_ammo/2:
@@ -55,6 +61,8 @@ func reload():
 		# Reproduce la animación, y no hace nada hasta que termine
 		anim_player.stop()
 		anim_player.play("reload")
+		# Reproduce el efecto de sonido de recarga
+		recarga_sfx.play()
 		label.text = "[color=blue][b]" + str(ammo) + "[/b][/color] /[i]" + str(max_ammo) + "[/i] "
 
 
