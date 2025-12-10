@@ -205,6 +205,11 @@ func _input(event):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			return
 			
+		# NUEVO: Salir al menú con ESC (pero no si el chat está abierto)
+		if event.keycode == KEY_ESCAPE and !chat_abierto:
+			volver_al_menu()
+			return
+			
 	if event is InputEventKey and event.keycode == KEY_ESCAPE and chat_abierto:
 		chat_abierto = false
 		chat_entrada.text = ""
@@ -212,6 +217,23 @@ func _input(event):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		get_viewport().set_input_as_handled()
 		return
+
+# NUEVA FUNCIÓN: Volver al menú principal
+func volver_al_menu():
+	if !is_multiplayer_authority() and !GameState.es_juego_local:
+		return
+	
+	# Restaurar el cursor del mouse
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
+	# Si estás en multijugador, desconectar
+	if multiplayer.has_multiplayer_peer():
+		multiplayer.multiplayer_peer = null
+	
+	# Cambiar a la escena del menú (ajusta la ruta según tu proyecto)
+	get_tree().change_scene_to_file("res://escenas/menu.tscn")
+	# O si tu menú tiene otro nombre:
+	# get_tree().change_scene_to_file("res://menu.tscn")
 
 func abrir_menu():
 	if !is_multiplayer_authority() and !GameState.es_juego_local:
