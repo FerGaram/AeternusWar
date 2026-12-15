@@ -1,5 +1,23 @@
 # Aeternus War
 
+## Important Notice
+
+This is a prototype of a 3D shooter video game, originally made as a college project.
+Currently there are no plans to keep improving the project, so any future modifications will be made sporadically and without previous notice.
+
+Therefore, expect this project to be somewhat buggy and unfinished, and for it to have no roadmap to fix or improve any aspect of it, unless otherwise stated.
+
+___
+
+## Aviso importante
+
+Esto es un prototipo de un videojuego de disparos 3D, originalmente creado como un proyecto universitario.
+Actualmente no hay planes de seguir mejorando el proyecto, así que cualquier modificación será hecha esporádicamente y sin previo aviso.
+
+Por lo anterior, espere que este proyecto tenga algunos 'bugs' y no esté terminado, además de que no tenga una hoja de ruta para arreglar o mejorar cualquier aspecto de él, a menos que se indique lo contrario.
+
+___
+
 ## Información del juego
  **Videojuego 3D de disparos en primera persona.**
 
